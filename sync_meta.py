@@ -93,6 +93,12 @@ def act_val(row, types):
     return sum(int(float(a["value"])) for a in row.get("actions", []) if a["action_type"] in types)
 
 
+def follows(row):
+    # Page likes / follows driven by the ad
+    return sum(int(float(a["value"])) for a in row.get("actions", [])
+               if a["action_type"] in ("like", "onsite_conversion.page_follow", "page_follow") or a["action_type"].endswith(".follow"))
+
+
 def visits(row):
     # "Profile and Page visits" shows up under different action_type names
     return sum(int(float(a["value"])) for a in row.get("actions", [])
@@ -113,16 +119,23 @@ res_daily = try_get(f"{ACT}/insights", {"level": "campaign", "time_increment": 1
 res_tot = try_get(f"{ACT}/insights", {"level": "campaign", "time_range": tr, "filtering": FILT, "fields": "campaign_id,results", "limit": 500}) or []
 RES_D = {(r["campaign_id"], r["date_start"]): result_count(r) for r in res_daily}
 RES_T = {r["campaign_id"]: result_count(r) for r in res_tot}
+# Sale = campaigns whose Result is messaging (or that got messages); the rest are Branding
+IS_SALE = {r["campaign_id"]: "messaging" in json.dumps(r.get("results") or "") for r in res_tot}
+for r in totals:
+    if act_val(r, MSG) > 0:
+        IS_SALE[r["campaign_id"]] = True
+GROUP = lambda cid: "Sale" if IS_SALE.get(cid) else "Branding"
 camps = get(f"{ACT}/campaigns", {"fields": "id,name,effective_status,objective", "limit": 500})
 ads = get(f"{ACT}/ads", {"fields": "name,campaign_id,adset{name}", "limit": 500})
 camps = [c for c in camps if CAMPAIGN_FILTER.lower() in c["name"].lower()]
 
 daily_rows = [{
-    "date": r["date_start"], "campaign": r["campaign_name"],
+    "date": r["date_start"], "campaign": r["campaign_name"], "group": GROUP(r["campaign_id"]),
     "spend_vnd": str(round(float(r.get("spend", 0)))), "impressions": r.get("impressions", "0"),
     "reach": r.get("reach", "0"), "link_clicks": r.get("inline_link_clicks", "0"),
     "messages": str(act_val(r, MSG)),
-    "page_visits": str(visits(r) or (0 if act_val(r, MSG) else RES_D.get((r["campaign_id"], r["date_start"]), 0))),
+    "page_visits": str(0 if GROUP(r["campaign_id"]) == "Sale" else (RES_D.get((r["campaign_id"], r["date_start"])) or visits(r))),
+    "follows": str(0 if GROUP(r["campaign_id"]) == "Sale" else follows(r)),
 } for r in daily if float(r.get("spend", 0)) > 0]
 daily_rows.sort(key=lambda r: (r["campaign"], r["date"]))
 
@@ -134,11 +147,13 @@ for a in ads:
 camp_rows = []
 for c in camps:
     t = tot.get(c["id"], {})
-    msgs = act_val(t, MSG)
-    pv = visits(t) or (0 if msgs else RES_T.get(c["id"], 0))
+    g = GROUP(c["id"])
+    msgs = act_val(t, MSG) if g == "Sale" else 0
+    pv = 0 if g == "Sale" else (RES_T.get(c["id"]) or visits(t))
+    fl = 0 if g == "Sale" else follows(t)
     ad = ad_by_camp.get(c["id"], {})
     camp_rows.append({
-        "campaign": c["name"],
+        "campaign": c["name"], "group": g, "visits": str(pv), "follows": str(fl),
         "status": "Đang bật" if c.get("effective_status") == "ACTIVE" else "Đã tắt",
         "ad_name": ad.get("name", ""), "ad_set": ad.get("adset", {}).get("name", ""),
         "result_type": "Cuộc trò chuyện tin nhắn" if msgs else ("Lượt truy cập trang/hồ sơ" if pv else RESULT_LABEL.get(c.get("objective"), "")),
