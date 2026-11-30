@@ -17,6 +17,8 @@ TOKEN = os.environ["META_ACCESS_TOKEN"]
 ACT = "act_" + os.environ["META_AD_ACCOUNT_ID"].replace("act_", "")
 VER = os.environ.get("META_API_VERSION", "v21.0")
 DAYS = int(os.environ.get("META_DAYS", "30"))
+# Only campaigns whose name contains this text (case-insensitive) are included
+CAMPAIGN_FILTER = os.environ.get("CAMPAIGN_FILTER", "Epic")
 BASE = f"https://graph.facebook.com/{VER}"
 
 MSG = "onsite_conversion.messaging_conversation_started_7d"
@@ -101,17 +103,19 @@ today = datetime.now(timezone(timedelta(hours=7))).date()
 until = today  # include today (partial, near real-time)
 since = until - timedelta(days=DAYS - 1)
 tr = json.dumps({"since": since.isoformat(), "until": until.isoformat()})
+FILT = json.dumps([{"field": "campaign.name", "operator": "CONTAIN", "value": CAMPAIGN_FILTER}])
 fields = "campaign_id,campaign_name,spend,impressions,reach,frequency,inline_link_clicks,actions"
 
-daily = get(f"{ACT}/insights", {"level": "campaign", "time_increment": 1, "time_range": tr, "fields": fields, "limit": 500})
-totals = get(f"{ACT}/insights", {"level": "campaign", "time_range": tr, "fields": fields, "limit": 500})
-acct = get(f"{ACT}/insights", {"level": "account", "time_range": tr, "fields": "spend,impressions,reach,frequency,inline_link_clicks,actions"})
-res_daily = try_get(f"{ACT}/insights", {"level": "campaign", "time_increment": 1, "time_range": tr, "fields": "campaign_id,results", "limit": 500}) or []
-res_tot = try_get(f"{ACT}/insights", {"level": "campaign", "time_range": tr, "fields": "campaign_id,results", "limit": 500}) or []
+daily = get(f"{ACT}/insights", {"level": "campaign", "time_increment": 1, "time_range": tr, "filtering": FILT, "fields": fields, "limit": 500})
+totals = get(f"{ACT}/insights", {"level": "campaign", "time_range": tr, "filtering": FILT, "fields": fields, "limit": 500})
+acct = get(f"{ACT}/insights", {"level": "account", "time_range": tr, "filtering": FILT, "fields": "spend,impressions,reach,frequency,inline_link_clicks,actions"})
+res_daily = try_get(f"{ACT}/insights", {"level": "campaign", "time_increment": 1, "time_range": tr, "filtering": FILT, "fields": "campaign_id,results", "limit": 500}) or []
+res_tot = try_get(f"{ACT}/insights", {"level": "campaign", "time_range": tr, "filtering": FILT, "fields": "campaign_id,results", "limit": 500}) or []
 RES_D = {(r["campaign_id"], r["date_start"]): result_count(r) for r in res_daily}
 RES_T = {r["campaign_id"]: result_count(r) for r in res_tot}
 camps = get(f"{ACT}/campaigns", {"fields": "id,name,effective_status,objective", "limit": 500})
 ads = get(f"{ACT}/ads", {"fields": "name,campaign_id,adset{name}", "limit": 500})
+camps = [c for c in camps if CAMPAIGN_FILTER.lower() in c["name"].lower()]
 
 daily_rows = [{
     "date": r["date_start"], "campaign": r["campaign_name"],
