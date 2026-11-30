@@ -51,6 +51,12 @@ def act_val(row, types):
     return sum(int(float(a["value"])) for a in row.get("actions", []) if a["action_type"] in types)
 
 
+def visits(row):
+    # "Profile and Page visits" shows up under different action_type names
+    return sum(int(float(a["value"])) for a in row.get("actions", [])
+               if a["action_type"] in VISIT_TYPES or "profile_visit" in a["action_type"] or "page_visit" in a["action_type"])
+
+
 today = datetime.now(timezone(timedelta(hours=7))).date()
 until = today  # include today (partial, near real-time)
 since = until - timedelta(days=DAYS - 1)
@@ -67,7 +73,7 @@ daily_rows = [{
     "date": r["date_start"], "campaign": r["campaign_name"],
     "spend_vnd": str(round(float(r.get("spend", 0)))), "impressions": r.get("impressions", "0"),
     "reach": r.get("reach", "0"), "link_clicks": r.get("inline_link_clicks", "0"),
-    "messages": str(act_val(r, MSG)), "page_visits": str(act_val(r, VISIT_TYPES)),
+    "messages": str(act_val(r, MSG)), "page_visits": str(visits(r)),
 } for r in daily if float(r.get("spend", 0)) > 0]
 daily_rows.sort(key=lambda r: (r["campaign"], r["date"]))
 
@@ -79,16 +85,16 @@ for a in ads:
 camp_rows = []
 for c in camps:
     t = tot.get(c["id"], {})
-    msgs, visits = act_val(t, MSG), act_val(t, VISIT_TYPES)
+    msgs, pv = act_val(t, MSG), visits(t)
     ad = ad_by_camp.get(c["id"], {})
     camp_rows.append({
         "campaign": c["name"],
         "status": "Đang bật" if c.get("effective_status") == "ACTIVE" else "Đã tắt",
         "ad_name": ad.get("name", ""), "ad_set": ad.get("adset", {}).get("name", ""),
-        "result_type": "Cuộc trò chuyện tin nhắn" if msgs else ("Lượt truy cập trang/hồ sơ" if visits else RESULT_LABEL.get(c.get("objective"), "")),
+        "result_type": "Cuộc trò chuyện tin nhắn" if msgs else ("Lượt truy cập trang/hồ sơ" if pv else RESULT_LABEL.get(c.get("objective"), "")),
         "spend_vnd": str(round(float(t.get("spend", 0)))), "impressions": t.get("impressions", "0"),
         "reach": t.get("reach", "0"), "link_clicks": t.get("inline_link_clicks", "0"),
-        "messages": str(msgs), "results": str(msgs or visits),
+        "messages": str(msgs), "results": str(msgs or pv),
     })
 
 a = acct[0] if acct else {}
@@ -104,5 +110,6 @@ json.dump({
     "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
     "period": f"{since} → {until}",
     "account": account_rows, "campaigns": camp_rows, "daily_campaign": daily_rows,
+    "_action_types": {r["campaign_name"]: {a["action_type"]: a["value"] for a in r.get("actions", [])} for r in totals},
 }, open("data.json", "w"), ensure_ascii=False, indent=1)
 print(f"Wrote data.json: {len(daily_rows)} daily rows, {len(camp_rows)} campaigns")
