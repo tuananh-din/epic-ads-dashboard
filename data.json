@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-30T10:26:41Z",
+ "updated_at": "2026-11-30T10:28:21Z",
  "period": "2026-11-01 → 2026-11-30",
  "account": [
   {
@@ -347,5 +347,48 @@
    "messages": "0",
    "page_visits": "0"
   }
- ]
+ ],
+ "_action_types": {
+  "Epic Journal - Branding - Page Likes": {
+   "link_click": "207",
+   "post_reaction": "19",
+   "onsite_conversion.messaging_block": "1",
+   "post_engagement": "1282",
+   "like": "8",
+   "post_interaction_gross": "23",
+   "page_engagement": "1290",
+   "post_interaction_net": "23",
+   "post": "2",
+   "onsite_conversion.post_save": "2",
+   "onsite_conversion.post_net_save": "2",
+   "onsite_conversion.post_net_like": "19",
+   "video_view": "1052"
+  },
+  "Epic Journal - Branding - Sales": {
+   "link_click": "281",
+   "post_reaction": "32",
+   "onsite_conversion.messaging_conversation_replied_7d": "22",
+   "onsite_conversion.messaging_block": "3",
+   "onsite_conversion.total_messaging_connection": "32",
+   "onsite_conversion.post_unlike": "2",
+   "post_engagement": "799",
+   "like": "20",
+   "post_interaction_gross": "46",
+   "comment": "1",
+   "page_engagement": "819",
+   "onsite_conversion.messaging_welcome_message_view": "151",
+   "post_interaction_net": "44",
+   "onsite_conversion.messaging_user_depth_2_message_send": "16",
+   "onsite_conversion.messaging_first_reply": "27",
+   "post": "9",
+   "photo_view": "22",
+   "onsite_conversion.post_save": "4",
+   "onsite_conversion.post_net_comment": "1",
+   "onsite_conversion.messaging_user_depth_3_message_send": "4",
+   "onsite_conversion.post_net_save": "4",
+   "onsite_conversion.post_net_like": "30",
+   "onsite_conversion.messaging_conversation_started_7d": "27",
+   "video_view": "450"
+  }
+ }
 }
