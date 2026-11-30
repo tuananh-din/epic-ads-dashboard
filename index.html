@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2AM Thời Trang Ads Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root{--color-fg:#1d2430;--color-fg-muted:#5d6675;--color-bg:#f5f6f8;--color-panel:#ffffff;--color-border-line:#e1e4ea;--color-ok:#1f8a5b;--color-warn:#c27a12;--color-bad:#c2372b;
+--c1:#3d6fe0;--c2:#f07b2d;--cds-chart-grid:#eceef2;--cds-chart-axis:#c9ced8;--cds-chart-reference:#8a93a3;--cds-text-secondary:#5d6675;
+--cds-surface-popover:#ffffff;--cds-border:#dfe3ea;--cds-shadow-popover:0 6px 20px rgba(20,30,50,.12);
+--font-anthropic-sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;--font-anthropic-serif:"Fraunces",Georgia,serif;
+--cds-font-size-caption:12px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:28px;--cds-font-weight-medium:600;
+--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:22px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-radius:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--color-fg:#e6e9ef;--color-fg-muted:#9aa3b2;--color-bg:#12151b;--color-panel:#1a1e26;--color-border-line:#2b313c;--color-ok:#3fbf86;--color-warn:#e0a03a;--color-bad:#f0675a;--c1:#6b93f5;--c2:#f59a5c;--cds-chart-grid:#252a33;--cds-chart-axis:#3a414d;--cds-chart-reference:#7d8696;--cds-text-secondary:#9aa3b2;--cds-surface-popover:#222833;--cds-border:#343b47;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--color-fg:#e6e9ef;--color-fg-muted:#9aa3b2;--color-bg:#12151b;--color-panel:#1a1e26;--color-border-line:#2b313c;--color-ok:#3fbf86;--color-warn:#e0a03a;--color-bad:#f0675a;--c1:#6b93f5;--c2:#f59a5c;--cds-chart-grid:#252a33;--cds-chart-axis:#3a414d;--cds-chart-reference:#7d8696;--cds-text-secondary:#9aa3b2;--cds-surface-popover:#222833;--cds-border:#343b47;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.5);color-scheme:dark}
+html,body{margin:0}
+body{background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body)}
+#dash-root{max-width:1240px;margin:0 auto;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+.dash-skeleton{min-height:1.2em;background:var(--color-border-line);border-radius:6px}
+.ad-foot{font-size:12px;color:var(--color-fg-muted);margin-top:8px}
+</style>
+<script>
+window.__DATA = {"daily_campaign": [{"date": "2026-11-19", "campaign": "Epic Journal - Branding - Page Likes", "spend_vnd": "4530", "impressions": "91", "reach": "85", "link_clicks": "3", "messages": "0", "page_visits": "3"}, {"date": "2026-11-20", "campaign": "Epic Journal - Branding - Page Likes", "spend_vnd": "35905", "impressions": "881", "reach": "746", "link_clicks": "16", "messages": "0", "page_visits": "26"}, {"date": "2026-11-21", "campaign": "Epic Journal - Branding - Page Likes", "spend_vnd": "25820", "impressions": "565", "reach": "502", "link_clicks": "10", "messages": "0", "page_visits": "11"}, {"date": "2026-11-22", "campaign": "Epic Journal - Branding - Page Likes", "spend_vnd": "34056", "impressions": "594", "reach": "506", "link_clicks": "33", "messages": "0", "page_visits": "40"}, {"date": "2026-11-23", "campaign": "Epic Journal - Branding - Page Likes", "spend_vnd": "30511", "impressions": "503", "reach": "440", "link_clicks": "22", "messages": "0", "page_visits": "26"}, {"date": "2026-11-24", "campaign": "Epic Journal - Branding - Page Likes", "spend_vnd": "33365", "impressions": "437", "reach": "372", "link_clicks": "19", "messages": "0", "page_visits": "24"}, {"date": "2026-11-25", "campaign": "Epic Journal - Branding - Page Likes", "spend_vnd": "26757", "impressions": "370", "reach": "331", "link_clicks": "21", "messages": "0", "page_visits": "24"}, {"date": "2026-11-26", "campaign": "Epic Journal - Branding - Page Likes", "spend_vnd": "23991", "impressions": "419", "reach": "374", "link_clicks": "14", "messages": "0", "page_visits": "17"}, {"date": "2026-11-27", "campaign": "Epic Journal - Branding - Page Likes", "spend_vnd": "30595", "impressions": "650", "reach": "603", "link_clicks": "12", "messages": "0", "page_visits": "15"}, {"date": "2026-11-28", "campaign": "Epic Journal - Branding - Page Likes", "spend_vnd": "30366", "impressions": "652", "reach": "613", "link_clicks": "14", "messages": "0", "page_visits": "19"}, {"date": "2026-11-29", "campaign": "Epic Journal - Branding - Page Likes", "spend_vnd": "36543", "impressions": "730", "reach": "653", "link_clicks": "28", "messages": "0", "page_visits": "41"}, {"date": "2026-11-20", "campaign": "Epic Journal - Branding - Sales", "spend_vnd": "731690", "impressions": "14898", "reach": "10844", "link_clicks": "188", "messages": "16", "page_visits": "0"}, {"date": "2026-11-21", "campaign": "Epic Journal - Branding - Sales", "spend_vnd": "58257", "impressions": "531", "reach": "425", "link_clicks": "14", "messages": "4", "page_visits": "0"}, {"date": "2026-11-22", "campaign": "Epic Journal - Branding - Sales", "spend_vnd": "71362", "impressions": "1043", "reach": "789", "link_clicks": "28", "messages": "2", "page_visits": "0"}, {"date": "2026-11-23", "campaign": "Epic Journal - Branding - Sales", "spend_vnd": "61387", "impressions": "1047", "reach": "864", "link_clicks": "16", "messages": "2", "page_visits": "0"}, {"date": "2026-11-24", "campaign": "Epic Journal - Branding - Sales", "spend_vnd": "70814", "impressions": "966", "reach": "809", "link_clicks": "14", "messages": "1", "page_visits": "0"}, {"date": "2026-11-25", "campaign": "Epic Journal - Branding - Sales", "spend_vnd": "50364", "impressions": "739", "reach": "640", "link_clicks": "15", "messages": "0", "page_visits": "0"}, {"date": "2026-11-26", "campaign": "Epic Journal - Branding - Sales", "spend_vnd": "44766", "impressions": "388", "reach": "330", "link_clicks": "5", "messages": "2", "page_visits": "0"}, {"date": "2026-11-27", "campaign": "Epic Journal - Branding - Sales", "spend_vnd": "11613", "impressions": "134", "reach": "122", "link_clicks": "1", "messages": "0", "page_visits": "0"}], "campaigns": [{"campaign": "Epic Journal - Branding - Page Likes", "status": "Đang bật", "ad_name": "01 - TEASER x TVC - Dark Post", "ad_set": "2544 - HCMC - ITR. Travel - Profile Visits - Plc. F&R", "result_type": "Lượt truy cập trang/hồ sơ", "spend_vnd": "312439", "impressions": "5892", "reach": "3643", "link_clicks": "192", "messages": "0", "results": "246"}, {"campaign": "Epic Journal - Branding - Sales", "status": "Đã tắt", "ad_name": "01 - TEASER x Saigon Teasing", "ad_set": "2544 - HCMC - ITR. Travel - Messages - Plc. F&R", "result_type": "Cuộc trò chuyện tin nhắn", "spend_vnd": "1100253", "impressions": "19746", "reach": "12504", "link_clicks": "281", "messages": "27", "results": "27"}, {"campaign": "Bà Năm Animal shelter - Messenger", "status": "Đã tắt", "ad_name": "", "ad_set": "", "result_type": "Tương tác bài viết", "spend_vnd": "0", "impressions": "0", "reach": "0", "link_clicks": "0", "messages": "0", "results": "0"}, {"campaign": "Animal shelter - Messenger", "status": "Đã tắt", "ad_name": "", "ad_set": "", "result_type": "Cuộc trò chuyện tin nhắn", "spend_vnd": "0", "impressions": "0", "reach": "0", "link_clicks": "0", "messages": "0", "results": "0"}, {"campaign": "IMCN - Leads Commercial - Leads | GD3", "status": "Đã tắt", "ad_name": "", "ad_set": "", "result_type": "", "spend_vnd": "0", "impressions": "0", "reach": "0", "link_clicks": "0", "messages": "0", "results": "0"}, {"campaign": "IMCN - Leads Commercial - Leads | GD3 - Pharse 2", "status": "Đã tắt", "ad_name": "", "ad_set": "", "result_type": "", "spend_vnd": "0", "impressions": "0", "reach": "0", "link_clicks": "0", "messages": "0", "results": "0"}, {"campaign": "IMCN - Leads Commercial - Leads | GD2", "status": "Đã tắt", "ad_name": "", "ad_set": "", "result_type": "", "spend_vnd": "0", "impressions": "0", "reach": "0", "link_clicks": "0", "messages": "0", "results": "0"}, {"campaign": "IMCN - Leads Commercial - Leads", "status": "Đã tắt", "ad_name": "", "ad_set": "", "result_type": "", "spend_vnd": "0", "impressions": "0", "reach": "0", "link_clicks": "0", "messages": "0", "results": "0"}, {"campaign": "IMCN - Leads Commercial - Engagement", "status": "Đã tắt", "ad_name": "", "ad_set": "", "result_type": "Cuộc trò chuyện tin nhắn", "spend_vnd": "0", "impressions": "0", "reach": "0", "link_clicks": "0", "messages": "0", "results": "0"}, {"campaign": "IMCN - Leads Commercial - Page Likes", "status": "Đã tắt", "ad_name": "", "ad_set": "", "result_type": "Theo dõi/thích trang", "spend_vnd": "0", "impressions": "0", "reach": "0", "link_clicks": "0", "messages": "0", "results": "0"}], "account": [{"account": "2AM Thời Trang | BiBi Huế", "account_id": "1441127280568083", "period": "2026-10-31 → 2026-11-29", "spend_vnd": "1412692", "impressions": "25638", "reach": "15641", "frequency": "1.64", "link_clicks": "473", "messages": "27"}]};
+window.dash = (() => {
+  const calcs = {}, draws = [], cache = {};
+  const colors = ['var(--c1)', 'var(--c2)', 'var(--color-ok)', 'var(--color-warn)'];
+  const data = (id) => {
+    if (id in window.__DATA) return {status: 'ok', data: window.__DATA[id]};
+    if (calcs[id]) { if (!(id in cache)) cache[id] = calcs[id].fn(...calcs[id].inputs.map((i) => data(i).data)); return {status: 'ok', data: cache[id]}; }
+    return {status: 'missing', data: []};
+  };
+  const run = () => draws.forEach(([n, fn]) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => { try { fn(el); } catch (e) { console.error(n, e); } }));
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 150); });
+  document.addEventListener('DOMContentLoaded', () => {
+    run();
+    fetch('data.json?t=' + Date.now(), {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).then((j) => {
+      if (j && j.account) { window.__DATA = {daily_campaign: j.daily_campaign, campaigns: j.campaigns, account: j.account}; for (const k in cache) delete cache[k]; window.__META = j; }
+      const u = document.getElementById('updated'); if (u && window.__META && window.__META.updated_at) u.textContent = new Date(window.__META.updated_at).toLocaleString('vi-VN', {timeZone: 'Asia/Ho_Chi_Minh'});
+      const p = document.getElementById('period'); if (p && window.__META && window.__META.period) p.textContent = window.__META.period;
+      run();
+    }).catch(() => {});
+    if (document.fonts) document.fonts.ready.then(run);
+  });
+  return {colors, data, calc: (id, o) => { calcs[id] = o; }, draw: (n, fn) => draws.push([n, fn]), onData() {}, params: () => ({})};
+})();
+</script>
+</head>
+<body>
+<div id="dash-root">
+<style>
+.ad-wrap{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.ad-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--cds-gap-md)}
+.ad-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;letter-spacing:.01em}
+.ad-sub{color:var(--color-fg-muted);margin:.25rem 0 0}
+.ad-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .7rem;border:1px solid var(--color-border-line);border-radius:999px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ad-badge i{width:.6rem;height:.6rem;border-radius:2px;background:var(--color-ok);display:inline-block}
+.ad-takeaway{margin:0;font-size:var(--cds-font-size-heading);line-height:1.45;max-width:70ch}
+.ad-takeaway b{font-variant-numeric:tabular-nums}
+.ad-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.ad-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.ad-kpi .lab{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.06em}
+.ad-kpi .val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin-top:.35rem;white-space:nowrap;overflow-wrap:normal}
+.ad-kpi .note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:.25rem}
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:var(--cds-gap-md)}
+.ad-grid.wide{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+@media (max-width:760px){.ad-grid.wide{grid-template-columns:minmax(0,1fr)}}
+.ad-card h2{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.ad-card .hint{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:.2rem 0 var(--cds-gap-sm)}
+.ad-chart{position:relative;min-height:240px}
+.ad-chart svg{display:block;width:100%;overflow:visible}
+.ad-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.ad-chart .grid line{stroke:var(--cds-chart-grid)}
+.ad-chart .grid path,.ad-chart .axis path{stroke:var(--cds-chart-axis)}
+.ad-chart .axis line{stroke:var(--cds-chart-axis)}
+.ad-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:.45rem .6rem;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2;font-variant-numeric:tabular-nums}
+.ad-tip .t{font-weight:var(--cds-font-weight-medium);margin-bottom:.2rem}
+.ad-tip .m{color:var(--cds-text-secondary)}
+.ad-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:.4rem}
+.ad-legend span{display:inline-flex;align-items:center;gap:.35rem}
+.ad-legend .sw{width:.7rem;height:.7rem;border-radius:2px;display:inline-block}
+.ad-legend .ln{width:1rem;height:2px;display:inline-block}
+.ad-table-wrap{overflow-x:auto}
+.ad-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.ad-table th,.ad-table td{padding:.45rem .5rem;border-bottom:1px solid var(--color-border-line);text-align:right;white-space:nowrap}
+.ad-table th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.ad-table th:first-child,.ad-table td:first-child{text-align:left;white-space:normal;min-width:12rem}
+.ad-table td.muted{color:var(--color-fg-muted)}
+.ad-pill{display:inline-block;padding:.05rem .45rem;border-radius:999px;font-size:.85em;border:1px solid var(--color-border-line);margin-left:.35rem;color:var(--color-fg-muted)}
+.ad-pill.on{border-color:var(--color-ok);color:var(--color-ok)}
+.ad-flag{border-left:3px solid var(--color-warn);padding-left:var(--cds-pad-md)}
+.ad-flag p{margin:.2rem 0 0}
+.ad-quality ul{margin:.4rem 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.3rem}
+.ad-quality summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.ad-err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+</style>
+
+<div class="ad-wrap">
+  <header class="ad-head" id="header">
+    <div>
+      <h1>2AM Thời Trang Ads Dashboard</h1>
+      <p class="ad-sub">Meta Ads → tin nhắn · Tài khoản 2AM Thời Trang | BiBi Huế · 30 ngày gần nhất (<span id="period">2026-10-31 → 2026-11-29</span>)</p>
+    </div>
+    <span class="ad-badge"><i></i>Cập nhật: <span id="updated">30/11/2026</span></span>
+  </header>
+
+  <p class="ad-takeaway" id="takeaway">Trong 30 ngày, tài khoản chi <b data-draw="t-spend" data-source="kpi" data-field="spend" data-row="0">—</b> cho <b data-draw="t-active" data-source="camp_kpi">—</b> chiến dịch có phân phối, thu về <b data-draw="t-msg" data-source="kpi" data-field="messages" data-row="0">—</b> cuộc trò chuyện tin nhắn với giá <b data-draw="t-cpm" data-source="kpi" data-field="cost_per_message" data-row="0">—</b>/tin nhắn. Ngày đắt nhất là <b data-draw="t-peakday" data-source="daily">—</b>, chiếm <b data-draw="t-peakshare" data-source="peak" data-field="share" data-row="0">—</b> tổng chi tiêu.</p>
+
+  <section class="ad-kpis" id="kpis" aria-label="Chỉ số tổng quan">
+    <div class="ad-card ad-kpi" id="kpi-spend"><div class="lab">Chi tiêu</div><div class="val dash-skeleton" data-draw="k-spend" data-source="kpi" data-field="spend" data-row="0"></div><div class="note">30 ngày</div></div>
+    <div class="ad-card ad-kpi" id="kpi-msg"><div class="lab">Tin nhắn</div><div class="val dash-skeleton" data-draw="k-msg" data-source="kpi" data-field="messages" data-row="0"></div><div class="note">Cuộc trò chuyện bắt đầu</div></div>
+    <div class="ad-card ad-kpi" id="kpi-cpmsg"><div class="lab">Cost / Mes</div><div class="val dash-skeleton" data-draw="k-cpmsg" data-source="kpi" data-field="cost_per_message" data-row="0"></div><div class="note">Chi tiêu ÷ tin nhắn</div></div>
+    <div class="ad-card ad-kpi" id="kpi-reach"><div class="lab">Người tiếp cận</div><div class="val dash-skeleton" data-draw="k-reach" data-source="kpi" data-field="reach" data-row="0"></div><div class="note">Tần suất <span data-draw="k-freq" data-source="kpi" data-field="frequency" data-row="0">—</span></div></div>
+    <div class="ad-card ad-kpi" id="kpi-cpm"><div class="lab">CPM</div><div class="val dash-skeleton" data-draw="k-cpm" data-source="kpi" data-field="cpm" data-row="0"></div><div class="note">Chi phí / 1.000 hiển thị</div></div>
+    <div class="ad-card ad-kpi" id="kpi-ctr"><div class="lab">CTR link</div><div class="val dash-skeleton" data-draw="k-ctr" data-source="kpi" data-field="ctr" data-row="0"></div><div class="note"><span data-draw="k-clicks" data-source="kpi" data-field="link_clicks" data-row="0">—</span> lượt nhấp link</div></div>
+  </section>
+
+  <section class="ad-grid wide" id="daily-row">
+    <article class="ad-card" id="daily-chart-card">
+      <h2>Chi tiêu & tin nhắn theo ngày</h2>
+      <p class="hint">Cột: chi tiêu theo chiến dịch · Đường: số tin nhắn</p>
+      <div class="ad-legend" data-draw="daily-legend"></div>
+      <div class="ad-chart" data-draw="daily-chart" data-source="daily_campaign daily"></div>
+    </article>
+    <article class="ad-card" id="cost-chart-card">
+      <h2>Cost/Mes theo ngày</h2>
+      <p class="hint">Chỉ những ngày có tin nhắn</p>
+      <div class="ad-chart" data-draw="cost-chart" data-source="daily"></div>
+    </article>
+  </section>
+
+  <section class="ad-card ad-flag" id="spike">
+    <h2>Ngày cần xem lại</h2>
+    <p><span data-draw="f-day" data-source="peak" data-field="date" data-row="0">—</span>: chi <b data-draw="f-spend" data-source="peak" data-field="spend" data-row="0">—</b> trong một ngày, gấp khoảng <b data-draw="f-mult" data-source="peak" data-field="multiple" data-row="0">—</b> lần mức trung bình các ngày còn lại. Nếu đây là ngân sách test hay tăng ngân sách có chủ đích thì không sao; nếu không, nên kiểm tra lịch sử thay đổi ngân sách của ad set.</p>
+  </section>
+
+  <section class="ad-grid" id="weekly-row">
+    <article class="ad-card" id="weekly-chart-card">
+      <h2>Mess & Cost/Mes theo tuần</h2>
+      <p class="hint">Tuần tính từ Chủ nhật đến thứ Bảy</p>
+      <div class="ad-chart" data-draw="weekly-chart" data-source="weekly"></div>
+    </article>
+    <article class="ad-card" id="weekly-table-card">
+      <h2>Weekly KPI</h2>
+      <p class="hint">Cost/Mes tính trên tổng tuần, không lấy trung bình theo ngày</p>
+      <div class="ad-table-wrap">
+        <table class="ad-table" data-source="weekly" data-row-key="week">
+          <thead><tr><th data-field="week">Tuần</th><th data-field="spend">Chi tiêu</th><th data-field="messages">Tin nhắn</th><th data-field="cost_per_message">Cost/Mes</th><th data-field="link_clicks">Nhấp link</th></tr></thead>
+          <tbody data-draw="weekly-table"></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <section class="ad-grid" id="tables-row">
+    <article class="ad-card" id="account-card">
+      <h2>Theo tài khoản quảng cáo</h2>
+      <div class="ad-table-wrap">
+        <table class="ad-table" data-source="account" data-row-key="account">
+          <thead><tr><th data-field="account">Tài khoản</th><th data-field="spend_vnd">Chi tiêu</th><th data-field="impressions">Hiển thị</th><th data-field="reach">Tiếp cận</th><th data-field="messages">Tin nhắn</th></tr></thead>
+          <tbody data-draw="account-table"></tbody>
+        </table>
+      </div>
+    </article>
+    <article class="ad-card" id="camp-chart-card">
+      <h2>Chi tiêu & kết quả theo chiến dịch</h2>
+      <p class="hint">Chỉ chiến dịch có chi tiêu</p>
+      <div class="ad-chart" data-draw="camp-chart" data-source="camp_kpi" style="min-height:140px"></div>
+    </article>
+  </section>
+
+  <section class="ad-card" id="campaign-table-card">
+    <h2>Top campaign theo chi tiêu</h2>
+    <div class="ad-table-wrap">
+      <table class="ad-table" data-source="camp_kpi" data-row-key="campaign">
+        <thead><tr><th data-field="campaign">Chiến dịch</th><th data-field="result_type">Loại kết quả</th><th data-field="spend">Chi tiêu</th><th data-field="impressions">Hiển thị</th><th data-field="cpm">CPM</th><th data-field="ctr">CTR link</th><th data-field="results">Kết quả</th><th data-field="cost_per_result">Chi phí/kết quả</th></tr></thead>
+        <tbody data-draw="campaign-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="ad-card ad-quality" id="quality">
+    <summary>Data quality & định nghĩa</summary>
+    <ul>
+      <li>Số liệu lấy từ Meta Marketing API, tự đồng bộ mỗi giờ bằng GitHub Actions (cửa sổ phân bổ mặc định). Giờ cập nhật hiển thị ở góc trên.</li>
+      <li>Chiến dịch không có chi tiêu trong kỳ vẫn được liệt kê với ₫0.</li>
+      <li>Tin nhắn = "Messaging conversations started" (7 ngày). Tin nhắn không phải đơn hàng hay khách hàng duy nhất.</li>
+      <li>Người tiếp cận ở cấp tài khoản đã khử trùng lặp, nên nhỏ hơn tổng tiếp cận của từng chiến dịch.</li>
+      <li>Chưa có doanh thu nên chưa tính ROAS, %CIR hay doanh thu/tin nhắn.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+window.AD = (() => {
+  const loc = d3.formatLocale({decimal: '.', thousands: ',', grouping: [3], currency: ['₫', '']});
+  const vnd = loc.format('$,.0f');
+  const int = loc.format(',.0f');
+  const short = (v) => v >= 1e6 ? '₫' + d3.format('.2~f')(v / 1e6) + 'M' : v >= 1e3 ? '₫' + d3.format('.0f')(v / 1e3) + 'K' : '₫' + d3.format('.0f')(v);
+  const pct = d3.format('.2%');
+  const dm = d3.utcFormat('%d/%m');
+  const parse = d3.utcParse('%Y-%m-%d');
+  const tip = (host) => {
+    let t = host.querySelector('.ad-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'ad-tip'; t.hidden = true; host.appendChild(t); }
+    return {
+      show(ev, title, lines) {
+        t.replaceChildren();
+        const h = document.createElement('div'); h.className = 't'; h.textContent = title; t.appendChild(h);
+        for (const [k, v] of lines) { const d = document.createElement('div'); const m = document.createElement('span'); m.className = 'm'; m.textContent = k + ': '; d.append(m, document.createTextNode(v)); t.appendChild(d); }
+        t.hidden = false;
+        const r = host.getBoundingClientRect();
+        let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+        const w = t.offsetWidth;
+        if (x + w > host.clientWidth) x = Math.max(0, ev.clientX - r.left - w - 12);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  };
+  const status = (el, s) => {
+    if (s === 'ok') return true;
+    el.replaceChildren();
+    if (s === 'error') { const p = document.createElement('p'); p.className = 'ad-err'; p.textContent = 'Không tải được dữ liệu cho phần này.'; el.appendChild(p); }
+    else el.textContent = '—';
+    return false;
+  };
+  return {vnd, int, short, pct, dm, parse, tip, status};
+})();
+
+dash.calc('kpi', {
+  title: 'Tổng quan tài khoản',
+  description: 'Chỉ số tổng của tài khoản trong 30 ngày, kèm Cost/Mes, CPM và CTR tính từ tổng.',
+  inputs: ['account'],
+  fn: (account) => account.map((a) => {
+    const spend = +a.spend_vnd, impressions = +a.impressions, messages = +a.messages, clicks = +a.link_clicks;
+    return {account: a.account, spend, impressions, reach: +a.reach, frequency: +a.frequency, link_clicks: clicks, messages,
+      cost_per_message: messages ? Math.round(spend / messages) : null,
+      cpm: impressions ? Math.round(spend / impressions * 1000) : null,
+      ctr: impressions ? clicks / impressions : null};
+  })
+});
+
+dash.calc('daily', {
+  title: 'Tổng theo ngày',
+  description: 'Cộng các chiến dịch theo từng ngày; Cost/Mes = chi tiêu ngày ÷ tin nhắn ngày.',
+  inputs: ['daily_campaign'],
+  fn: (rows) => d3.rollups(rows, (v) => {
+    const spend = d3.sum(v, (r) => +r.spend_vnd), messages = d3.sum(v, (r) => +r.messages);
+    return {spend, messages, impressions: d3.sum(v, (r) => +r.impressions), link_clicks: d3.sum(v, (r) => +r.link_clicks), page_visits: d3.sum(v, (r) => +r.page_visits), cost_per_message: messages ? Math.round(spend / messages) : null};
+  }, (r) => r.date).map(([date, o]) => ({date, ...o})).sort((a, b) => d3.ascending(a.date, b.date))
+});
+
+dash.calc('peak', {
+  title: 'Ngày chi tiêu cao nhất',
+  description: 'Ngày có chi tiêu lớn nhất, tỷ trọng trên tổng chi theo ngày và bội số so với trung bình các ngày còn lại.',
+  inputs: ['daily'],
+  fn: (daily) => {
+    if (!daily || !daily.length) return [];
+    const top = d3.greatest(daily, (d) => d.spend);
+    const total = d3.sum(daily, (d) => d.spend);
+    const rest = daily.filter((d) => d !== top);
+    const avg = rest.length ? d3.mean(rest, (d) => d.spend) : null;
+    return [{date: top.date, spend: top.spend, share: total ? top.spend / total : null, multiple: avg ? Math.round(top.spend / avg * 10) / 10 : null}];
+  }
+});
+
+dash.calc('weekly', {
+  title: 'Tổng theo tuần',
+  description: 'Gộp theo tuần bắt đầu Chủ nhật; Cost/Mes = chi tiêu tuần ÷ tin nhắn tuần.',
+  inputs: ['daily_campaign'],
+  fn: (rows) => {
+    const p = d3.utcParse('%Y-%m-%d'), f = d3.utcFormat('%d/%m');
+    return d3.rollups(rows, (v) => {
+      const spend = d3.sum(v, (r) => +r.spend_vnd), messages = d3.sum(v, (r) => +r.messages);
+      return {spend, messages, link_clicks: d3.sum(v, (r) => +r.link_clicks), cost_per_message: messages ? Math.round(spend / messages) : null};
+    }, (r) => +d3.utcSunday.floor(p(r.date))).sort((a, b) => a[0] - b[0]).map(([t, o]) => {
+      const s = new Date(t), e = d3.utcDay.offset(s, 6);
+      return {week: f(s) + '–' + f(e), ...o};
+    });
+  }
+});
+
+dash.calc('camp_kpi', {
+  title: 'Chỉ số theo chiến dịch',
+  description: 'Mỗi chiến dịch kèm CPM, CTR link và chi phí trên mỗi kết quả, sắp theo chi tiêu.',
+  inputs: ['campaigns'],
+  fn: (campaigns) => campaigns.map((c) => {
+    const spend = +c.spend_vnd, impressions = +c.impressions, results = +c.results, clicks = +c.link_clicks;
+    return {campaign: c.campaign, status: c.status, result_type: c.result_type || '—', spend, impressions, link_clicks: clicks, results,
+      cpm: impressions ? Math.round(spend / impressions * 1000) : null,
+      ctr: impressions ? clicks / impressions : null,
+      cost_per_result: results ? Math.round(spend / results) : null};
+  }).sort((a, b) => d3.descending(a.spend, b.spend))
+});
+
+/* KPI + sentence drawings */
+const kpiDraw = (name, field, fmt) => dash.draw(name, (el) => {
+  const k = dash.data('kpi');
+  if (k.status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  const r = k.status === 'ok' && k.data[0];
+  el.textContent = r && r[field] != null ? fmt(r[field]) : '—';
+});
+kpiDraw('k-spend', 'spend', AD.vnd); kpiDraw('t-spend', 'spend', AD.vnd);
+kpiDraw('k-msg', 'messages', AD.int); kpiDraw('t-msg', 'messages', AD.int);
+kpiDraw('k-cpmsg', 'cost_per_message', AD.vnd); kpiDraw('t-cpm', 'cost_per_message', AD.vnd);
+kpiDraw('k-reach', 'reach', AD.int); kpiDraw('k-freq', 'frequency', d3.format('.2f'));
+kpiDraw('k-cpm', 'cpm', AD.vnd); kpiDraw('k-ctr', 'ctr', AD.pct); kpiDraw('k-clicks', 'link_clicks', AD.int);
+
+dash.draw('t-active', (el) => {
+  const c = dash.data('camp_kpi');
+  el.textContent = c.status === 'ok' ? String(c.data.filter((r) => r.spend > 0).length) : '—';
+});
+const peakDraw = (name, fn) => dash.draw(name, (el) => {
+  const p = dash.data('peak');
+  el.textContent = p.status === 'ok' && p.data[0] ? fn(p.data[0]) : '—';
+});
+peakDraw('t-peakday', (r) => AD.dm(AD.parse(r.date)));
+peakDraw('t-peakshare', (r) => r.share == null ? '—' : d3.format('.0%')(r.share));
+peakDraw('f-day', (r) => 'Ngày ' + AD.dm(AD.parse(r.date)));
+peakDraw('f-spend', (r) => AD.vnd(r.spend));
+peakDraw('f-mult', (r) => r.multiple == null ? '—' : String(r.multiple));
+
+/* Daily combo chart */
+const SHORTNAME = (c) => c.replace('Epic Journal - Branding - ', 'EJ · ');
+dash.draw('daily-legend', (el) => {
+  const d = dash.data('daily_campaign');
+  if (d.status !== 'ok') { el.replaceChildren(); return; }
+  const camps = [...new Set(d.data.map((r) => r.campaign))];
+  el.replaceChildren(...camps.map((c, i) => { const s = document.createElement('span'); const w = document.createElement('i'); w.className = 'sw'; w.style.background = dash.colors[i % dash.colors.length]; s.append(w, document.createTextNode(SHORTNAME(c))); return s; }),
+    (() => { const s = document.createElement('span'); const w = document.createElement('i'); w.className = 'ln'; w.style.background = 'var(--color-fg)'; s.append(w, document.createTextNode('Tin nhắn')); return s; })());
+});
+
+dash.draw('daily-chart', (el) => {
+  const dc = dash.data('daily_campaign'), dd = dash.data('daily');
+  if (!AD.status(el, dc.status === 'ok' && dd.status === 'ok' ? 'ok' : (dc.status === 'error' || dd.status === 'error' ? 'error' : 'loading'))) return;
+  el.replaceChildren();
+  const camps = [...new Set(dc.data.map((r) => r.campaign))];
+  const dates = dd.data.map((r) => r.date);
+  const wide = dates.map((dt) => { const o = {date: dt}; camps.forEach((c) => { const r = dc.data.find((x) => x.date === dt && x.campaign === c); o[c] = r ? +r.spend_vnd : 0; }); return o; });
+  const stack = d3.stack().keys(camps)(wide);
+  const W = el.clientWidth || 600, H = 260, m = {t: 10, r: 34, b: 26, l: 52};
+  const x = d3.scaleBand().domain(dates).range([m.l, W - m.r]).padding(0.25);
+  const y = d3.scaleLinear().domain([0, d3.max(dd.data, (d) => d.spend) || 1]).nice().range([H - m.b, m.t]);
+  const y2 = d3.scaleLinear().domain([0, Math.max(4, d3.max(dd.data, (d) => d.messages) || 0)]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Chi tiêu theo ngày xếp chồng theo chiến dịch, kèm đường số tin nhắn');
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(AD.short)).call((g) => g.select('.domain').remove());
+  const step = Math.ceil(dates.length / Math.max(1, Math.floor((W - m.l - m.r) / 44)));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(dates.filter((_, i) => i % step === 0)).tickFormat((d) => AD.dm(AD.parse(d))));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(y2).ticks(4).tickFormat(d3.format('d'))).call((g) => g.select('.domain').remove());
+  stack.forEach((s, i) => svg.append('g').selectAll('rect').data(s).join('rect').attr('x', (d) => x(d.data.date)).attr('width', x.bandwidth()).attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1]))).style('fill', dash.colors[i % dash.colors.length]));
+  svg.append('path').datum(dd.data).attr('fill', 'none').style('stroke', 'var(--color-fg)').attr('stroke-width', 2).attr('d', d3.line().x((d) => x(d.date) + x.bandwidth() / 2).y((d) => y2(d.messages)));
+  svg.append('g').selectAll('circle').data(dd.data).join('circle').attr('cx', (d) => x(d.date) + x.bandwidth() / 2).attr('cy', (d) => y2(d.messages)).attr('r', 3).style('fill', 'var(--color-fg)');
+  const t = AD.tip(el);
+  svg.append('g').selectAll('rect').data(dd.data).join('rect').attr('x', (d) => x(d.date) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev, d) => t.show(ev, AD.dm(AD.parse(d.date)) + '/2026', [...camps.map((c) => [SHORTNAME(c), AD.vnd(wide.find((w) => w.date === d.date)[c])]), ['Tổng chi', AD.vnd(d.spend)], ['Tin nhắn', AD.int(d.messages)], ['Cost/Mes', d.cost_per_message ? AD.vnd(d.cost_per_message) : '—']]))
+    .on('pointerleave', () => t.hide());
+});
+
+/* Cost per message by day */
+dash.draw('cost-chart', (el) => {
+  const dd = dash.data('daily');
+  if (!AD.status(el, dd.status)) return;
+  el.replaceChildren();
+  const pts = dd.data.filter((d) => d.messages > 0);
+  if (!pts.length) { el.textContent = 'Chưa có ngày nào có tin nhắn.'; return; }
+  const W = el.clientWidth || 300, H = 240, m = {t: 18, r: 14, b: 26, l: 52};
+  const x = d3.scalePoint().domain(pts.map((d) => d.date)).range([m.l, W - m.r]).padding(0.4);
+  const y = d3.scaleLinear().domain([0, d3.max(pts, (d) => d.cost_per_message)]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Chi phí mỗi tin nhắn theo ngày');
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(AD.short)).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((d) => AD.dm(AD.parse(d))));
+  const avg = dash.data('kpi');
+  if (avg.status === 'ok' && avg.data[0] && avg.data[0].cost_per_message) {
+    const yv = y(avg.data[0].cost_per_message);
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yv).attr('y2', yv).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', W - m.r).attr('y', yv - 4).attr('text-anchor', 'end').text('TB ' + AD.short(avg.data[0].cost_per_message));
+  }
+  svg.append('path').datum(pts).attr('fill', 'none').style('stroke', dash.colors[1 % dash.colors.length]).attr('stroke-width', 2).attr('d', d3.line().x((d) => x(d.date)).y((d) => y(d.cost_per_message)));
+  const t = AD.tip(el);
+  svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (d) => x(d.date)).attr('cy', (d) => y(d.cost_per_message)).attr('r', 4).style('fill', dash.colors[1 % dash.colors.length])
+    .on('pointermove', (ev, d) => t.show(ev, AD.dm(AD.parse(d.date)) + '/2026', [['Cost/Mes', AD.vnd(d.cost_per_message)], ['Tin nhắn', AD.int(d.messages)], ['Chi tiêu', AD.vnd(d.spend)]]))
+    .on('pointerleave', () => t.hide());
+});
+
+/* Weekly chart + table */
+dash.draw('weekly-chart', (el) => {
+  const w = dash.data('weekly');
+  if (!AD.status(el, w.status)) return;
+  el.replaceChildren();
+  const W = el.clientWidth || 300, H = 240, m = {t: 18, r: 52, b: 26, l: 30};
+  const x = d3.scaleBand().domain(w.data.map((d) => d.week)).range([m.l, W - m.r]).padding(0.45);
+  const y = d3.scaleLinear().domain([0, Math.max(4, d3.max(w.data, (d) => d.messages))]).nice().range([H - m.b, m.t]);
+  const y2 = d3.scaleLinear().domain([0, d3.max(w.data, (d) => d.cost_per_message || 0) || 1]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Số tin nhắn và chi phí mỗi tin nhắn theo tuần');
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(d3.format('d'))).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(y2).ticks(4).tickFormat(AD.short)).call((g) => g.select('.domain').remove());
+  svg.append('g').selectAll('rect').data(w.data).join('rect').attr('x', (d) => x(d.week)).attr('width', x.bandwidth()).attr('y', (d) => y(d.messages)).attr('height', (d) => y(0) - y(d.messages)).style('fill', dash.colors[0]);
+  svg.append('g').selectAll('text').data(w.data).join('text').attr('x', (d) => x(d.week) + x.bandwidth() / 2).attr('y', (d) => y(d.messages) - 5).attr('text-anchor', 'middle').text((d) => d.messages + ' mes');
+  const pts = w.data.filter((d) => d.cost_per_message);
+  svg.append('path').datum(pts).attr('fill', 'none').style('stroke', dash.colors[1 % dash.colors.length]).attr('stroke-width', 2).attr('d', d3.line().x((d) => x(d.week) + x.bandwidth() / 2).y((d) => y2(d.cost_per_message)));
+  const t = AD.tip(el);
+  svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx', (d) => x(d.week) + x.bandwidth() / 2).attr('cy', (d) => y2(d.cost_per_message)).attr('r', 4).style('fill', dash.colors[1 % dash.colors.length]);
+  svg.append('g').selectAll('rect').data(w.data).join('rect').attr('x', (d) => x(d.week) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev, d) => t.show(ev, 'Tuần ' + d.week, [['Tin nhắn', AD.int(d.messages)], ['Cost/Mes', d.cost_per_message ? AD.vnd(d.cost_per_message) : '—'], ['Chi tiêu', AD.vnd(d.spend)]]))
+    .on('pointerleave', () => t.hide());
+});
+
+const fillRows = (tbody, rows, cells) => {
+  tbody.replaceChildren(...rows.map((r) => { const tr = document.createElement('tr'); for (const c of cells) { const td = document.createElement('td'); const v = c(r); if (v instanceof Node) td.appendChild(v); else td.textContent = v; tr.appendChild(td); } return tr; }));
+};
+const tableStatus = (tbody, s, cols) => {
+  if (s === 'ok') return true;
+  const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols; td.className = 'muted';
+  td.textContent = s === 'error' ? 'Không tải được dữ liệu.' : '—'; tr.appendChild(td); tbody.replaceChildren(tr); return false;
+};
+dash.draw('weekly-table', (tb) => {
+  const w = dash.data('weekly');
+  if (!tableStatus(tb, w.status, 5)) return;
+  fillRows(tb, w.data, [(r) => r.week, (r) => AD.vnd(r.spend), (r) => AD.int(r.messages), (r) => r.cost_per_message ? AD.vnd(r.cost_per_message) : '—', (r) => AD.int(r.link_clicks)]);
+});
+dash.draw('account-table', (tb) => {
+  const a = dash.data('account');
+  if (!tableStatus(tb, a.status, 5)) return;
+  fillRows(tb, a.data, [(r) => r.account, (r) => AD.vnd(+r.spend_vnd), (r) => AD.int(+r.impressions), (r) => AD.int(+r.reach), (r) => AD.int(+r.messages)]);
+});
+dash.draw('campaign-table', (tb) => {
+  const c = dash.data('camp_kpi');
+  if (!tableStatus(tb, c.status, 8)) return;
+  fillRows(tb, c.data, [
+    (r) => { const f = document.createDocumentFragment(); f.append(document.createTextNode(r.campaign)); const p = document.createElement('span'); p.className = 'ad-pill' + (r.status === 'Đang bật' ? ' on' : ''); p.textContent = r.status; f.append(p); return f; },
+    (r) => r.result_type, (r) => AD.vnd(r.spend), (r) => r.impressions ? AD.int(r.impressions) : '—', (r) => r.cpm ? AD.vnd(r.cpm) : '—', (r) => r.ctr != null ? AD.pct(r.ctr) : '—', (r) => r.results ? AD.int(r.results) : '—', (r) => r.cost_per_result ? AD.vnd(r.cost_per_result) : '—']);
+  tb.querySelectorAll('tr').forEach((tr, i) => { tr.dataset.key = encodeURIComponent(c.data[i].campaign); });
+});
+
+/* Campaign horizontal bars */
+dash.draw('camp-chart', (el) => {
+  const c = dash.data('camp_kpi');
+  if (!AD.status(el, c.status)) return;
+  el.replaceChildren();
+  const rows = c.data.filter((r) => r.spend > 0);
+  const W = el.clientWidth || 300, bh = 26, gap = 30, m = {t: 4, r: 70, b: 4, l: 4};
+  const H = m.t + m.b + rows.length * (bh + gap);
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.spend)]).range([m.l, W - m.r]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Chi tiêu từng chiến dịch');
+  const g = svg.selectAll('g').data(rows).join('g').attr('transform', (_, i) => `translate(0,${m.t + i * (bh + gap)})`);
+  g.append('text').attr('x', m.l).attr('y', 11).text((r) => SHORTNAME(r.campaign) + ' · ' + AD.int(r.results) + ' ' + (r.result_type || '').toLowerCase());
+  g.append('rect').attr('x', m.l).attr('y', 16).attr('height', bh - 8).attr('width', (r) => Math.max(1, x(r.spend) - m.l)).style('fill', (_, i) => dash.colors[i % dash.colors.length]);
+  g.append('text').attr('x', (r) => x(r.spend) + 6).attr('y', 16 + (bh - 8) / 2 + 4).text((r) => AD.short(r.spend));
+});
+</script>
+<p class="ad-foot">Nguồn: Meta Ads Manager, tài khoản 2AM Thời Trang | BiBi Huế, cửa sổ phân bổ mặc định. Tự đồng bộ mỗi giờ.</p>
+</div>
+</body>
+</html>

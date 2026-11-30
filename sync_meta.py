@@ -1,0 +1,108 @@
+"""Pull Meta Ads insights into data.json for the dashboard.
+
+Env (GitHub Actions secrets):
+  META_ACCESS_TOKEN  - token with ads_read on the ad account
+  META_AD_ACCOUNT_ID - e.g. 1441127280568083 (without act_)
+Optional:
+  META_DAYS (default 30), META_API_VERSION (default v21.0)
+"""
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+
+TOKEN = os.environ["META_ACCESS_TOKEN"]
+ACT = "act_" + os.environ["META_AD_ACCOUNT_ID"].replace("act_", "")
+VER = os.environ.get("META_API_VERSION", "v21.0")
+DAYS = int(os.environ.get("META_DAYS", "30"))
+BASE = f"https://graph.facebook.com/{VER}"
+
+MSG = "onsite_conversion.messaging_conversation_started_7d"
+VISIT_TYPES = ("onsite_conversion.profile_visit", "profile_visit", "page_visit")
+RESULT_LABEL = {
+    "OUTCOME_ENGAGEMENT": "Tương tác",
+    "OUTCOME_LEADS": "Khách hàng tiềm năng",
+    "OUTCOME_SALES": "Doanh số",
+    "OUTCOME_TRAFFIC": "Lưu lượng truy cập",
+    "OUTCOME_AWARENESS": "Nhận biết",
+    "MESSAGES": "Cuộc trò chuyện tin nhắn",
+}
+
+
+def get(path, params):
+    params = {**params, "access_token": TOKEN}
+    url = f"{BASE}/{path}?{urllib.parse.urlencode(params)}"
+    out = []
+    while url:
+        with urllib.request.urlopen(url, timeout=60) as r:
+            j = json.load(r)
+        if "error" in j:
+            sys.exit(f"Meta API error: {j['error'].get('message')}")
+        out.extend(j.get("data", []))
+        url = j.get("paging", {}).get("next")
+    return out
+
+
+def act_val(row, types):
+    if isinstance(types, str):
+        types = (types,)
+    return sum(int(float(a["value"])) for a in row.get("actions", []) if a["action_type"] in types)
+
+
+today = datetime.now(timezone(timedelta(hours=7))).date()
+until = today  # include today (partial, near real-time)
+since = until - timedelta(days=DAYS - 1)
+tr = json.dumps({"since": since.isoformat(), "until": until.isoformat()})
+fields = "campaign_id,campaign_name,spend,impressions,reach,frequency,inline_link_clicks,actions"
+
+daily = get(f"{ACT}/insights", {"level": "campaign", "time_increment": 1, "time_range": tr, "fields": fields, "limit": 500})
+totals = get(f"{ACT}/insights", {"level": "campaign", "time_range": tr, "fields": fields, "limit": 500})
+acct = get(f"{ACT}/insights", {"level": "account", "time_range": tr, "fields": "account_name,spend,impressions,reach,frequency,inline_link_clicks,actions"})
+camps = get(f"{ACT}/campaigns", {"fields": "id,name,effective_status,objective", "limit": 500})
+ads = get(f"{ACT}/ads", {"fields": "name,campaign_id,adset{name}", "limit": 500})
+
+daily_rows = [{
+    "date": r["date_start"], "campaign": r["campaign_name"],
+    "spend_vnd": str(round(float(r.get("spend", 0)))), "impressions": r.get("impressions", "0"),
+    "reach": r.get("reach", "0"), "link_clicks": r.get("inline_link_clicks", "0"),
+    "messages": str(act_val(r, MSG)), "page_visits": str(act_val(r, VISIT_TYPES)),
+} for r in daily if float(r.get("spend", 0)) > 0]
+daily_rows.sort(key=lambda r: (r["campaign"], r["date"]))
+
+tot = {r["campaign_id"]: r for r in totals}
+ad_by_camp = {}
+for a in ads:
+    ad_by_camp.setdefault(a["campaign_id"], a)
+
+camp_rows = []
+for c in camps:
+    t = tot.get(c["id"], {})
+    msgs, visits = act_val(t, MSG), act_val(t, VISIT_TYPES)
+    ad = ad_by_camp.get(c["id"], {})
+    camp_rows.append({
+        "campaign": c["name"],
+        "status": "Đang bật" if c.get("effective_status") == "ACTIVE" else "Đã tắt",
+        "ad_name": ad.get("name", ""), "ad_set": ad.get("adset", {}).get("name", ""),
+        "result_type": "Cuộc trò chuyện tin nhắn" if msgs else ("Lượt truy cập trang/hồ sơ" if visits else RESULT_LABEL.get(c.get("objective"), "")),
+        "spend_vnd": str(round(float(t.get("spend", 0)))), "impressions": t.get("impressions", "0"),
+        "reach": t.get("reach", "0"), "link_clicks": t.get("inline_link_clicks", "0"),
+        "messages": str(msgs), "results": str(msgs or visits),
+    })
+
+a = acct[0] if acct else {}
+account_rows = [{
+    "account": a.get("account_name", ACT), "account_id": ACT.replace("act_", ""),
+    "period": f"{since} → {until}",
+    "spend_vnd": str(round(float(a.get("spend", 0)))), "impressions": a.get("impressions", "0"),
+    "reach": a.get("reach", "0"), "frequency": a.get("frequency", "0"),
+    "link_clicks": a.get("inline_link_clicks", "0"), "messages": str(act_val(a, MSG)),
+}]
+
+json.dump({
+    "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+    "period": f"{since} → {until}",
+    "account": account_rows, "campaigns": camp_rows, "daily_campaign": daily_rows,
+}, open("data.json", "w"), ensure_ascii=False, indent=1)
+print(f"Wrote data.json: {len(daily_rows)} daily rows, {len(camp_rows)} campaigns")
