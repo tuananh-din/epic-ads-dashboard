@@ -45,6 +45,46 @@ def get(path, params):
     return out
 
 
+def try_get(path, params):
+    """Like get(), but returns None instead of exiting when the API refuses (e.g. unknown field)."""
+    try:
+        params = {**params, "access_token": TOKEN}
+        url = f"{BASE}/{path}?{urllib.parse.urlencode(params)}"
+        out = []
+        while url:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                j = json.load(r)
+            if "error" in j:
+                return None
+            out.extend(j.get("data", []))
+            url = j.get("paging", {}).get("next")
+        return out
+    except Exception as e:  # noqa: BLE001
+        print(f"optional 'results' field unavailable: {e}")
+        return None
+
+
+def result_count(row):
+    """Sum the campaign's own 'Results' (what Ads Manager shows), whatever its shape."""
+    total = 0
+    def walk(v):
+        nonlocal total
+        if isinstance(v, dict):
+            if "value" in v and not isinstance(v["value"], (dict, list)):
+                try:
+                    total += int(float(v["value"]))
+                except (TypeError, ValueError):
+                    pass
+            else:
+                for x in v.values():
+                    walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    walk(row.get("results"))
+    return total
+
+
 def act_val(row, types):
     if isinstance(types, str):
         types = (types,)
@@ -66,6 +106,10 @@ fields = "campaign_id,campaign_name,spend,impressions,reach,frequency,inline_lin
 daily = get(f"{ACT}/insights", {"level": "campaign", "time_increment": 1, "time_range": tr, "fields": fields, "limit": 500})
 totals = get(f"{ACT}/insights", {"level": "campaign", "time_range": tr, "fields": fields, "limit": 500})
 acct = get(f"{ACT}/insights", {"level": "account", "time_range": tr, "fields": "account_name,spend,impressions,reach,frequency,inline_link_clicks,actions"})
+res_daily = try_get(f"{ACT}/insights", {"level": "campaign", "time_increment": 1, "time_range": tr, "fields": "campaign_id,results", "limit": 500}) or []
+res_tot = try_get(f"{ACT}/insights", {"level": "campaign", "time_range": tr, "fields": "campaign_id,results", "limit": 500}) or []
+RES_D = {(r["campaign_id"], r["date_start"]): result_count(r) for r in res_daily}
+RES_T = {r["campaign_id"]: result_count(r) for r in res_tot}
 camps = get(f"{ACT}/campaigns", {"fields": "id,name,effective_status,objective", "limit": 500})
 ads = get(f"{ACT}/ads", {"fields": "name,campaign_id,adset{name}", "limit": 500})
 
@@ -73,7 +117,8 @@ daily_rows = [{
     "date": r["date_start"], "campaign": r["campaign_name"],
     "spend_vnd": str(round(float(r.get("spend", 0)))), "impressions": r.get("impressions", "0"),
     "reach": r.get("reach", "0"), "link_clicks": r.get("inline_link_clicks", "0"),
-    "messages": str(act_val(r, MSG)), "page_visits": str(visits(r)),
+    "messages": str(act_val(r, MSG)),
+    "page_visits": str(visits(r) or (0 if act_val(r, MSG) else RES_D.get((r["campaign_id"], r["date_start"]), 0))),
 } for r in daily if float(r.get("spend", 0)) > 0]
 daily_rows.sort(key=lambda r: (r["campaign"], r["date"]))
 
@@ -85,7 +130,8 @@ for a in ads:
 camp_rows = []
 for c in camps:
     t = tot.get(c["id"], {})
-    msgs, pv = act_val(t, MSG), visits(t)
+    msgs = act_val(t, MSG)
+    pv = visits(t) or (0 if msgs else RES_T.get(c["id"], 0))
     ad = ad_by_camp.get(c["id"], {})
     camp_rows.append({
         "campaign": c["name"],
@@ -110,6 +156,6 @@ json.dump({
     "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
     "period": f"{since} → {until}",
     "account": account_rows, "campaigns": camp_rows, "daily_campaign": daily_rows,
-    "_action_types": {r["campaign_name"]: {a["action_type"]: a["value"] for a in r.get("actions", [])} for r in totals},
+    "_results_raw": [{"campaign_id": r["campaign_id"], "results": r.get("results")} for r in res_tot],
 }, open("data.json", "w"), ensure_ascii=False, indent=1)
 print(f"Wrote data.json: {len(daily_rows)} daily rows, {len(camp_rows)} campaigns")
