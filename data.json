@@ -1,15 +1,14 @@
 {
- "updated_at": "2026-11-30T10:29:57Z",
+ "updated_at": "2026-11-30T10:33:57Z",
  "period": "2026-11-01 → 2026-11-30",
  "account": [
   {
-   "account": "2AM Thời Trang | BiBi Huế",
-   "account_id": "1441127280568083",
+   "account": "EPIC",
    "period": "2026-11-01 → 2026-11-30",
-   "spend_vnd": "1436252",
-   "impressions": "26139",
+   "spend_vnd": "1436523",
+   "impressions": "26142",
    "reach": "15791",
-   "frequency": "1.65531",
+   "frequency": "1.6555",
    "link_clicks": "488",
    "messages": "27"
   }
@@ -34,8 +33,8 @@
    "ad_name": "01 - TEASER x TVC - Dark Post",
    "ad_set": "2544 - HCMC - ITR. Travel - Profile Visits - Plc. F&R",
    "result_type": "Lượt truy cập trang/hồ sơ",
-   "spend_vnd": "336216",
-   "impressions": "6395",
+   "spend_vnd": "336270",
+   "impressions": "6396",
    "reach": "3905",
    "link_clicks": "207",
    "messages": "0",
@@ -260,8 +259,8 @@
   {
    "date": "2026-11-30",
    "campaign": "Epic Journal - Branding - Page Likes",
-   "spend_vnd": "23777",
-   "impressions": "503",
+   "spend_vnd": "23831",
+   "impressions": "504",
    "reach": "463",
    "link_clicks": "15",
    "messages": "0",
@@ -346,37 +345,6 @@
    "link_clicks": "1",
    "messages": "0",
    "page_visits": "0"
-  }
- ],
- "_results_raw": [
-  {
-   "campaign_id": "120248830581450656",
-   "results": [
-    {
-     "indicator": "total_profile_visits",
-     "values": [
-      {
-       "value": "268"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "campaign_id": "120248840941310656",
-   "results": [
-    {
-     "indicator": "actions:onsite_conversion.messaging_conversation_started_7d",
-     "values": [
-      {
-       "value": "27",
-       "attribution_windows": [
-        "default"
-       ]
-      }
-     ]
-    }
-   ]
   }
  ]
 }
