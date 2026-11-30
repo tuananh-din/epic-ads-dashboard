@@ -1,4 +1,151 @@
 {
+ "updated_at": "2026-11-30T10:26:41Z",
+ "period": "2026-11-01 → 2026-11-30",
+ "account": [
+  {
+   "account": "2AM Thời Trang | BiBi Huế",
+   "account_id": "1441127280568083",
+   "period": "2026-11-01 → 2026-11-30",
+   "spend_vnd": "1436252",
+   "impressions": "26139",
+   "reach": "15791",
+   "frequency": "1.65531",
+   "link_clicks": "488",
+   "messages": "27"
+  }
+ ],
+ "campaigns": [
+  {
+   "campaign": "Epic Journal - Branding - Sales",
+   "status": "Đã tắt",
+   "ad_name": "01 - TEASER x Saigon Teasing - 122166887348728637",
+   "ad_set": "2544 - HCMC - ITR. Travel - Messages - Plc. F&R",
+   "result_type": "Cuộc trò chuyện tin nhắn",
+   "spend_vnd": "1100253",
+   "impressions": "19746",
+   "reach": "12504",
+   "link_clicks": "281",
+   "messages": "27",
+   "results": "27"
+  },
+  {
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "status": "Đang bật",
+   "ad_name": "01 - TEASER x TVC - Dark Post",
+   "ad_set": "2544 - HCMC - ITR. Travel - Profile Visits - Plc. F&R",
+   "result_type": "Tương tác",
+   "spend_vnd": "335999",
+   "impressions": "6393",
+   "reach": "3904",
+   "link_clicks": "207",
+   "messages": "0",
+   "results": "0"
+  },
+  {
+   "campaign": "Bà Năm Animal shelter - Messenger",
+   "status": "Đã tắt",
+   "ad_name": "003 - Kêu gọi tài trợ - 122109649323360484",
+   "ad_set": "2565 - VN - ITR.Dog,Cat - Plc.Reel",
+   "result_type": "Tương tác",
+   "spend_vnd": "0",
+   "impressions": "0",
+   "reach": "0",
+   "link_clicks": "0",
+   "messages": "0",
+   "results": "0"
+  },
+  {
+   "campaign": "Animal shelter - Messenger",
+   "status": "Đã tắt",
+   "ad_name": "002 - Kêu gọi tài trợ - 1337437441904077",
+   "ad_set": "2565 - VN - ITR.Dog,Cat - Plc.Reel",
+   "result_type": "Tương tác",
+   "spend_vnd": "0",
+   "impressions": "0",
+   "reach": "0",
+   "link_clicks": "0",
+   "messages": "0",
+   "results": "0"
+  },
+  {
+   "campaign": "IMCN - Leads Commercial - Leads | GD3 - Pharse 2",
+   "status": "Đã tắt",
+   "ad_name": "002 - Leads English x Brand - Reel -  122285314676064071",
+   "ad_set": "2554 - HCM - Business Owner | Social Comerce x Plc.Feed & Reel x DP",
+   "result_type": "Khách hàng tiềm năng",
+   "spend_vnd": "0",
+   "impressions": "0",
+   "reach": "0",
+   "link_clicks": "0",
+   "messages": "0",
+   "results": "0"
+  },
+  {
+   "campaign": "IMCN - Leads Commercial - Leads | GD3",
+   "status": "Đã tắt",
+   "ad_name": "001 - Leads x China - Reel -  122285317022064071",
+   "ad_set": "2554 - HCM - Agency | Social Comerce x Plc.Feed & Reel x DP - China",
+   "result_type": "Khách hàng tiềm năng",
+   "spend_vnd": "0",
+   "impressions": "0",
+   "reach": "0",
+   "link_clicks": "0",
+   "messages": "0",
+   "results": "0"
+  },
+  {
+   "campaign": "IMCN - Leads Commercial - Leads | GD2",
+   "status": "Đã tắt",
+   "ad_name": "F20250602 - Leads x Brand - Reels 02",
+   "ad_set": "2554 - HCM - MASS | Tiktok Service x Plc.Feed x Reel x LP",
+   "result_type": "Khách hàng tiềm năng",
+   "spend_vnd": "0",
+   "impressions": "0",
+   "reach": "0",
+   "link_clicks": "0",
+   "messages": "0",
+   "results": "0"
+  },
+  {
+   "campaign": "IMCN - Leads Commercial - Leads",
+   "status": "Đã tắt",
+   "ad_name": "F20250602 - Leads x Brand - Reels 01",
+   "ad_set": "2554 - HCM - MASS | Tiktok Service x Plc.Feed x Reel x LP",
+   "result_type": "Khách hàng tiềm năng",
+   "spend_vnd": "0",
+   "impressions": "0",
+   "reach": "0",
+   "link_clicks": "0",
+   "messages": "0",
+   "results": "0"
+  },
+  {
+   "campaign": "IMCN - Leads Commercial - Engagement",
+   "status": "Đã tắt",
+   "ad_name": "20250602 - Tiktok Service - Video 76s - 122252045078064071",
+   "ad_set": "2554 - HCM - MASS | Tiktok Service x Plc.Feed x Reel x LP",
+   "result_type": "Tương tác",
+   "spend_vnd": "0",
+   "impressions": "0",
+   "reach": "0",
+   "link_clicks": "0",
+   "messages": "0",
+   "results": "0"
+  },
+  {
+   "campaign": "IMCN - Leads Commercial - Page Likes",
+   "status": "Đã tắt",
+   "ad_name": "20250530 - Tiktok Service - Video 76s - 122252045078064071",
+   "ad_set": "2554 - HCM - MASS | Tiktok Service x Plc.Feed x Reel x LP",
+   "result_type": "Tương tác",
+   "spend_vnd": "0",
+   "impressions": "0",
+   "reach": "0",
+   "link_clicks": "0",
+   "messages": "0",
+   "results": "0"
+  }
+ ],
  "daily_campaign": [
   {
    "date": "2026-11-19",
@@ -8,7 +155,7 @@
    "reach": "85",
    "link_clicks": "3",
    "messages": "0",
-   "page_visits": "3"
+   "page_visits": "0"
   },
   {
    "date": "2026-11-20",
@@ -18,7 +165,7 @@
    "reach": "746",
    "link_clicks": "16",
    "messages": "0",
-   "page_visits": "26"
+   "page_visits": "0"
   },
   {
    "date": "2026-11-21",
@@ -28,7 +175,7 @@
    "reach": "502",
    "link_clicks": "10",
    "messages": "0",
-   "page_visits": "11"
+   "page_visits": "0"
   },
   {
    "date": "2026-11-22",
@@ -38,7 +185,7 @@
    "reach": "506",
    "link_clicks": "33",
    "messages": "0",
-   "page_visits": "40"
+   "page_visits": "0"
   },
   {
    "date": "2026-11-23",
@@ -48,7 +195,7 @@
    "reach": "440",
    "link_clicks": "22",
    "messages": "0",
-   "page_visits": "26"
+   "page_visits": "0"
   },
   {
    "date": "2026-11-24",
@@ -58,7 +205,7 @@
    "reach": "372",
    "link_clicks": "19",
    "messages": "0",
-   "page_visits": "24"
+   "page_visits": "0"
   },
   {
    "date": "2026-11-25",
@@ -68,7 +215,7 @@
    "reach": "331",
    "link_clicks": "21",
    "messages": "0",
-   "page_visits": "24"
+   "page_visits": "0"
   },
   {
    "date": "2026-11-26",
@@ -78,7 +225,7 @@
    "reach": "374",
    "link_clicks": "14",
    "messages": "0",
-   "page_visits": "17"
+   "page_visits": "0"
   },
   {
    "date": "2026-11-27",
@@ -88,7 +235,7 @@
    "reach": "603",
    "link_clicks": "12",
    "messages": "0",
-   "page_visits": "15"
+   "page_visits": "0"
   },
   {
    "date": "2026-11-28",
@@ -98,7 +245,7 @@
    "reach": "613",
    "link_clicks": "14",
    "messages": "0",
-   "page_visits": "19"
+   "page_visits": "0"
   },
   {
    "date": "2026-11-29",
@@ -108,7 +255,17 @@
    "reach": "653",
    "link_clicks": "28",
    "messages": "0",
-   "page_visits": "41"
+   "page_visits": "0"
+  },
+  {
+   "date": "2026-11-30",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "spend_vnd": "23560",
+   "impressions": "501",
+   "reach": "460",
+   "link_clicks": "15",
+   "messages": "0",
+   "page_visits": "0"
   },
   {
    "date": "2026-11-20",
@@ -190,152 +347,5 @@
    "messages": "0",
    "page_visits": "0"
   }
- ],
- "campaigns": [
-  {
-   "campaign": "Epic Journal - Branding - Page Likes",
-   "status": "Đang bật",
-   "ad_name": "01 - TEASER x TVC - Dark Post",
-   "ad_set": "2544 - HCMC - ITR. Travel - Profile Visits - Plc. F&R",
-   "result_type": "Lượt truy cập trang/hồ sơ",
-   "spend_vnd": "312439",
-   "impressions": "5892",
-   "reach": "3643",
-   "link_clicks": "192",
-   "messages": "0",
-   "results": "246"
-  },
-  {
-   "campaign": "Epic Journal - Branding - Sales",
-   "status": "Đã tắt",
-   "ad_name": "01 - TEASER x Saigon Teasing",
-   "ad_set": "2544 - HCMC - ITR. Travel - Messages - Plc. F&R",
-   "result_type": "Cuộc trò chuyện tin nhắn",
-   "spend_vnd": "1100253",
-   "impressions": "19746",
-   "reach": "12504",
-   "link_clicks": "281",
-   "messages": "27",
-   "results": "27"
-  },
-  {
-   "campaign": "Bà Năm Animal shelter - Messenger",
-   "status": "Đã tắt",
-   "ad_name": "",
-   "ad_set": "",
-   "result_type": "Tương tác bài viết",
-   "spend_vnd": "0",
-   "impressions": "0",
-   "reach": "0",
-   "link_clicks": "0",
-   "messages": "0",
-   "results": "0"
-  },
-  {
-   "campaign": "Animal shelter - Messenger",
-   "status": "Đã tắt",
-   "ad_name": "",
-   "ad_set": "",
-   "result_type": "Cuộc trò chuyện tin nhắn",
-   "spend_vnd": "0",
-   "impressions": "0",
-   "reach": "0",
-   "link_clicks": "0",
-   "messages": "0",
-   "results": "0"
-  },
-  {
-   "campaign": "IMCN - Leads Commercial - Leads | GD3",
-   "status": "Đã tắt",
-   "ad_name": "",
-   "ad_set": "",
-   "result_type": "",
-   "spend_vnd": "0",
-   "impressions": "0",
-   "reach": "0",
-   "link_clicks": "0",
-   "messages": "0",
-   "results": "0"
-  },
-  {
-   "campaign": "IMCN - Leads Commercial - Leads | GD3 - Pharse 2",
-   "status": "Đã tắt",
-   "ad_name": "",
-   "ad_set": "",
-   "result_type": "",
-   "spend_vnd": "0",
-   "impressions": "0",
-   "reach": "0",
-   "link_clicks": "0",
-   "messages": "0",
-   "results": "0"
-  },
-  {
-   "campaign": "IMCN - Leads Commercial - Leads | GD2",
-   "status": "Đã tắt",
-   "ad_name": "",
-   "ad_set": "",
-   "result_type": "",
-   "spend_vnd": "0",
-   "impressions": "0",
-   "reach": "0",
-   "link_clicks": "0",
-   "messages": "0",
-   "results": "0"
-  },
-  {
-   "campaign": "IMCN - Leads Commercial - Leads",
-   "status": "Đã tắt",
-   "ad_name": "",
-   "ad_set": "",
-   "result_type": "",
-   "spend_vnd": "0",
-   "impressions": "0",
-   "reach": "0",
-   "link_clicks": "0",
-   "messages": "0",
-   "results": "0"
-  },
-  {
-   "campaign": "IMCN - Leads Commercial - Engagement",
-   "status": "Đã tắt",
-   "ad_name": "",
-   "ad_set": "",
-   "result_type": "Cuộc trò chuyện tin nhắn",
-   "spend_vnd": "0",
-   "impressions": "0",
-   "reach": "0",
-   "link_clicks": "0",
-   "messages": "0",
-   "results": "0"
-  },
-  {
-   "campaign": "IMCN - Leads Commercial - Page Likes",
-   "status": "Đã tắt",
-   "ad_name": "",
-   "ad_set": "",
-   "result_type": "Theo dõi/thích trang",
-   "spend_vnd": "0",
-   "impressions": "0",
-   "reach": "0",
-   "link_clicks": "0",
-   "messages": "0",
-   "results": "0"
-  }
- ],
- "account": [
-  {
-   "account": "2AM Thời Trang | BiBi Huế",
-   "account_id": "1441127280568083",
-   "period": "2026-10-31 → 2026-11-29",
-   "spend_vnd": "1412692",
-   "impressions": "25638",
-   "reach": "15641",
-   "frequency": "1.64",
-   "link_clicks": "473",
-   "messages": "27"
-  }
- ],
- "updated_at": "2026-11-30T09:50:00Z",
- "period": "2026-10-31 → 2026-11-29"
+ ]
 }
