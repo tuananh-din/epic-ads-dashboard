@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-11-30T10:38:25Z",
+ "updated_at": "2026-11-30T10:45:23Z",
  "period": "2026-11-01 → 2026-11-30",
  "account": [
   {
    "account": "EPIC",
    "period": "2026-11-01 → 2026-11-30",
-   "spend_vnd": "1436689",
-   "impressions": "26144",
-   "reach": "15791",
-   "frequency": "1.655627",
+   "spend_vnd": "1436727",
+   "impressions": "26146",
+   "reach": "15832",
+   "frequency": "1.651465",
    "link_clicks": "488",
    "messages": "27"
   }
@@ -16,6 +16,9 @@
  "campaigns": [
   {
    "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
+   "visits": "0",
+   "follows": "0",
    "status": "Đã tắt",
    "ad_name": "01 - TEASER x Saigon Teasing - 122166887348728637",
    "ad_set": "2544 - HCMC - ITR. Travel - Messages - Plc. F&R",
@@ -29,13 +32,16 @@
   },
   {
    "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "visits": "268",
+   "follows": "8",
    "status": "Đang bật",
    "ad_name": "01 - TEASER x TVC - Dark Post",
    "ad_set": "2544 - HCMC - ITR. Travel - Profile Visits - Plc. F&R",
    "result_type": "Lượt truy cập trang/hồ sơ",
-   "spend_vnd": "336436",
-   "impressions": "6398",
-   "reach": "3905",
+   "spend_vnd": "336474",
+   "impressions": "6400",
+   "reach": "3910",
    "link_clicks": "207",
    "messages": "0",
    "results": "268"
@@ -45,202 +51,242 @@
   {
    "date": "2026-11-19",
    "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
    "spend_vnd": "4530",
    "impressions": "91",
    "reach": "85",
    "link_clicks": "3",
    "messages": "0",
-   "page_visits": "3"
+   "page_visits": "3",
+   "follows": "1"
   },
   {
    "date": "2026-11-20",
    "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
    "spend_vnd": "35905",
    "impressions": "881",
    "reach": "746",
    "link_clicks": "16",
    "messages": "0",
-   "page_visits": "26"
+   "page_visits": "26",
+   "follows": "2"
   },
   {
    "date": "2026-11-21",
    "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
    "spend_vnd": "25820",
    "impressions": "565",
    "reach": "502",
    "link_clicks": "10",
    "messages": "0",
-   "page_visits": "11"
+   "page_visits": "11",
+   "follows": "1"
   },
   {
    "date": "2026-11-22",
    "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
    "spend_vnd": "34056",
    "impressions": "594",
    "reach": "506",
    "link_clicks": "33",
    "messages": "0",
-   "page_visits": "40"
+   "page_visits": "40",
+   "follows": "0"
   },
   {
    "date": "2026-11-23",
    "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
    "spend_vnd": "30511",
    "impressions": "503",
    "reach": "440",
    "link_clicks": "22",
    "messages": "0",
-   "page_visits": "26"
+   "page_visits": "26",
+   "follows": "0"
   },
   {
    "date": "2026-11-24",
    "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
    "spend_vnd": "33365",
    "impressions": "437",
    "reach": "372",
    "link_clicks": "19",
    "messages": "0",
-   "page_visits": "24"
+   "page_visits": "24",
+   "follows": "0"
   },
   {
    "date": "2026-11-25",
    "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
    "spend_vnd": "26757",
    "impressions": "370",
    "reach": "331",
    "link_clicks": "21",
    "messages": "0",
-   "page_visits": "24"
+   "page_visits": "24",
+   "follows": "0"
   },
   {
    "date": "2026-11-26",
    "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
    "spend_vnd": "23991",
    "impressions": "419",
    "reach": "374",
    "link_clicks": "14",
    "messages": "0",
-   "page_visits": "17"
+   "page_visits": "17",
+   "follows": "0"
   },
   {
    "date": "2026-11-27",
    "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
    "spend_vnd": "30595",
    "impressions": "650",
    "reach": "603",
    "link_clicks": "12",
    "messages": "0",
-   "page_visits": "15"
+   "page_visits": "15",
+   "follows": "0"
   },
   {
    "date": "2026-11-28",
    "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
    "spend_vnd": "30366",
    "impressions": "652",
    "reach": "613",
    "link_clicks": "14",
    "messages": "0",
-   "page_visits": "19"
+   "page_visits": "19",
+   "follows": "1"
   },
   {
    "date": "2026-11-29",
    "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
    "spend_vnd": "36543",
    "impressions": "730",
    "reach": "653",
    "link_clicks": "28",
    "messages": "0",
-   "page_visits": "41"
+   "page_visits": "41",
+   "follows": "1"
   },
   {
    "date": "2026-11-30",
    "campaign": "Epic Journal - Branding - Page Likes",
-   "spend_vnd": "23997",
-   "impressions": "506",
-   "reach": "470",
+   "group": "Branding",
+   "spend_vnd": "24035",
+   "impressions": "508",
+   "reach": "473",
    "link_clicks": "15",
    "messages": "0",
-   "page_visits": "22"
+   "page_visits": "22",
+   "follows": "2"
   },
   {
    "date": "2026-11-20",
    "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
    "spend_vnd": "731690",
    "impressions": "14898",
    "reach": "10844",
    "link_clicks": "188",
    "messages": "16",
-   "page_visits": "0"
+   "page_visits": "0",
+   "follows": "0"
   },
   {
    "date": "2026-11-21",
    "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
    "spend_vnd": "58257",
    "impressions": "531",
    "reach": "425",
    "link_clicks": "14",
    "messages": "4",
-   "page_visits": "0"
+   "page_visits": "0",
+   "follows": "0"
   },
   {
    "date": "2026-11-22",
    "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
    "spend_vnd": "71362",
    "impressions": "1043",
    "reach": "789",
    "link_clicks": "28",
    "messages": "2",
-   "page_visits": "0"
+   "page_visits": "0",
+   "follows": "0"
   },
   {
    "date": "2026-11-23",
    "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
    "spend_vnd": "61387",
    "impressions": "1047",
    "reach": "864",
    "link_clicks": "16",
    "messages": "2",
-   "page_visits": "0"
+   "page_visits": "0",
+   "follows": "0"
   },
   {
    "date": "2026-11-24",
    "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
    "spend_vnd": "70814",
    "impressions": "966",
    "reach": "809",
    "link_clicks": "14",
    "messages": "1",
-   "page_visits": "0"
+   "page_visits": "0",
+   "follows": "0"
   },
   {
    "date": "2026-11-25",
    "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
    "spend_vnd": "50364",
    "impressions": "739",
    "reach": "640",
    "link_clicks": "15",
    "messages": "0",
-   "page_visits": "0"
+   "page_visits": "0",
+   "follows": "0"
   },
   {
    "date": "2026-11-26",
    "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
    "spend_vnd": "44766",
    "impressions": "388",
    "reach": "330",
    "link_clicks": "5",
    "messages": "2",
-   "page_visits": "0"
+   "page_visits": "0",
+   "follows": "0"
   },
   {
    "date": "2026-11-27",
    "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
    "spend_vnd": "11613",
    "impressions": "134",
    "reach": "122",
    "link_clicks": "1",
    "messages": "0",
-   "page_visits": "0"
+   "page_visits": "0",
+   "follows": "0"
   }
  ]
 }
