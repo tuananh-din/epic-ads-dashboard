@@ -1,6 +1,6 @@
-# 2AM Thời Trang Ads Dashboard
+# EPIC Ads Dashboard
 
-Dashboard Meta Ads (chi tiêu → tin nhắn) cho tài khoản **2AM Thời Trang | BiBi Huế**, 30 ngày gần nhất (31/10 – 29/11/2026).
+Dashboard Meta Ads (chi tiêu → tin nhắn) cho dự án **EPIC**, 30 ngày gần nhất (31/10 – 29/11/2026).
 
 Xem trực tiếp: GitHub Pages của repo này.
 

@@ -105,7 +105,7 @@ fields = "campaign_id,campaign_name,spend,impressions,reach,frequency,inline_lin
 
 daily = get(f"{ACT}/insights", {"level": "campaign", "time_increment": 1, "time_range": tr, "fields": fields, "limit": 500})
 totals = get(f"{ACT}/insights", {"level": "campaign", "time_range": tr, "fields": fields, "limit": 500})
-acct = get(f"{ACT}/insights", {"level": "account", "time_range": tr, "fields": "account_name,spend,impressions,reach,frequency,inline_link_clicks,actions"})
+acct = get(f"{ACT}/insights", {"level": "account", "time_range": tr, "fields": "spend,impressions,reach,frequency,inline_link_clicks,actions"})
 res_daily = try_get(f"{ACT}/insights", {"level": "campaign", "time_increment": 1, "time_range": tr, "fields": "campaign_id,results", "limit": 500}) or []
 res_tot = try_get(f"{ACT}/insights", {"level": "campaign", "time_range": tr, "fields": "campaign_id,results", "limit": 500}) or []
 RES_D = {(r["campaign_id"], r["date_start"]): result_count(r) for r in res_daily}
@@ -145,7 +145,7 @@ for c in camps:
 
 a = acct[0] if acct else {}
 account_rows = [{
-    "account": a.get("account_name", ACT), "account_id": ACT.replace("act_", ""),
+    "account": os.environ.get("PROJECT_NAME", "EPIC"),
     "period": f"{since} → {until}",
     "spend_vnd": str(round(float(a.get("spend", 0)))), "impressions": a.get("impressions", "0"),
     "reach": a.get("reach", "0"), "frequency": a.get("frequency", "0"),
@@ -156,6 +156,5 @@ json.dump({
     "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
     "period": f"{since} → {until}",
     "account": account_rows, "campaigns": camp_rows, "daily_campaign": daily_rows,
-    "_results_raw": [{"campaign_id": r["campaign_id"], "results": r.get("results")} for r in res_tot],
 }, open("data.json", "w"), ensure_ascii=False, indent=1)
 print(f"Wrote data.json: {len(daily_rows)} daily rows, {len(camp_rows)} campaigns")
