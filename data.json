@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-12-04T09:09:06Z",
- "period": "2026-11-05 → 2026-12-04",
+ "updated_at": "2026-12-04T18:59:06Z",
+ "period": "2026-11-06 → 2026-12-05",
  "account": [
   {
    "account": "EPIC",
-   "period": "2026-11-05 → 2026-12-04",
-   "spend_vnd": "1547629",
-   "impressions": "29651",
-   "reach": "17724",
-   "frequency": "1.672929",
-   "link_clicks": "551",
+   "period": "2026-11-06 → 2026-12-05",
+   "spend_vnd": "1564916",
+   "impressions": "30113",
+   "reach": "17889",
+   "frequency": "1.683325",
+   "link_clicks": "557",
    "messages": "27"
   }
  ],
@@ -33,18 +33,18 @@
   {
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
-   "visits": "349",
+   "visits": "358",
    "follows": "10",
    "status": "Đang bật",
    "ad_name": "01 - TEASER x TVC - Dark Post",
    "ad_set": "2544 - HCMC - ITR. Travel - Profile Visits - Plc. F&R",
    "result_type": "Lượt truy cập trang/hồ sơ",
-   "spend_vnd": "447376",
-   "impressions": "9905",
-   "reach": "5817",
-   "link_clicks": "270",
+   "spend_vnd": "464663",
+   "impressions": "10367",
+   "reach": "6020",
+   "link_clicks": "276",
    "messages": "0",
-   "results": "349"
+   "results": "358"
   }
  ],
  "daily_campaign": [
@@ -220,9 +220,9 @@
    "date": "2026-12-03",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
-   "spend_vnd": "30616",
-   "impressions": "965",
-   "reach": "844",
+   "spend_vnd": "30626",
+   "impressions": "966",
+   "reach": "846",
    "link_clicks": "12",
    "messages": "0",
    "page_visits": "15",
@@ -232,12 +232,24 @@
    "date": "2026-12-04",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
-   "spend_vnd": "14723",
-   "impressions": "559",
-   "reach": "524",
-   "link_clicks": "11",
+   "spend_vnd": "29073",
+   "impressions": "948",
+   "reach": "867",
+   "link_clicks": "16",
    "messages": "0",
-   "page_visits": "13",
+   "page_visits": "21",
+   "follows": "0"
+  },
+  {
+   "date": "2026-12-05",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "spend_vnd": "2927",
+   "impressions": "72",
+   "reach": "69",
+   "link_clicks": "1",
+   "messages": "0",
+   "page_visits": "1",
    "follows": "0"
   },
   {
