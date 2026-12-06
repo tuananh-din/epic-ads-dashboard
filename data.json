@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-12-06T01:38:31Z",
+ "updated_at": "2026-12-06T10:15:06Z",
  "period": "2026-11-07 → 2026-12-06",
  "account": [
   {
    "account": "EPIC",
    "period": "2026-11-07 → 2026-12-06",
-   "spend_vnd": "1596799",
-   "impressions": "30950",
-   "reach": "18455",
-   "frequency": "1.677052",
-   "link_clicks": "591",
+   "spend_vnd": "1611892",
+   "impressions": "31257",
+   "reach": "18663",
+   "frequency": "1.674811",
+   "link_clicks": "603",
    "messages": "27"
   }
  ],
@@ -33,18 +33,18 @@
   {
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
-   "visits": "397",
+   "visits": "411",
    "follows": "11",
    "status": "Đang bật",
    "ad_name": "01 - TEASER x TVC - Dark Post",
    "ad_set": "2544 - HCMC - ITR. Travel - Profile Visits - Plc. F&R",
    "result_type": "Lượt truy cập trang/hồ sơ",
-   "spend_vnd": "496546",
-   "impressions": "11204",
-   "reach": "6528",
-   "link_clicks": "310",
+   "spend_vnd": "511639",
+   "impressions": "11511",
+   "reach": "6744",
+   "link_clicks": "322",
    "messages": "0",
-   "results": "397"
+   "results": "411"
   }
  ],
  "daily_campaign": [
@@ -256,12 +256,12 @@
    "date": "2026-12-06",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
-   "spend_vnd": "11078",
-   "impressions": "288",
-   "reach": "270",
-   "link_clicks": "13",
+   "spend_vnd": "26171",
+   "impressions": "595",
+   "reach": "561",
+   "link_clicks": "25",
    "messages": "0",
-   "page_visits": "15",
+   "page_visits": "29",
    "follows": "1"
   },
   {
