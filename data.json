@@ -1,16 +1,16 @@
 {
- "updated_at": "2026-12-24T02:29:21Z",
+ "updated_at": "2026-12-24T10:09:15Z",
  "period": "2026-11-25 → 2026-12-24",
  "account": [
   {
    "account": "EPIC",
    "period": "2026-11-25 → 2026-12-24",
-   "spend_vnd": "2650166",
-   "impressions": "56935",
-   "reach": "25148",
-   "frequency": "2.263997",
-   "link_clicks": "1016",
-   "messages": "65"
+   "spend_vnd": "2706424",
+   "impressions": "58066",
+   "reach": "25393",
+   "frequency": "2.286693",
+   "link_clicks": "1035",
+   "messages": "67"
   }
  ],
  "campaigns": [
@@ -23,12 +23,12 @@
    "ad_name": "01 - TEASER x Saigon Teasing - 122166887348728637",
    "ad_set": "2544 - HCMC - ITR. Travel - Messages - Plc. F&R",
    "result_type": "Cuộc trò chuyện tin nhắn",
-   "spend_vnd": "845168",
-   "impressions": "11904",
-   "reach": "5271",
-   "link_clicks": "99",
-   "messages": "18",
-   "results": "18"
+   "spend_vnd": "867228",
+   "impressions": "12195",
+   "reach": "5383",
+   "link_clicks": "102",
+   "messages": "19",
+   "results": "19"
   },
   {
    "campaign": "Epic Journal - Branding - Sales",
@@ -39,28 +39,28 @@
    "ad_name": "01 - TEASER x Saigon Teasing - 122166887348728637",
    "ad_set": "2544 - HCMC - ITR. Travel - Messages - Plc. F&R",
    "result_type": "Cuộc trò chuyện tin nhắn",
-   "spend_vnd": "925861",
-   "impressions": "19438",
-   "reach": "8848",
-   "link_clicks": "425",
-   "messages": "47",
-   "results": "47"
+   "spend_vnd": "950358",
+   "impressions": "20006",
+   "reach": "9040",
+   "link_clicks": "435",
+   "messages": "48",
+   "results": "48"
   },
   {
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
-   "visits": "663",
+   "visits": "670",
    "follows": "19",
    "status": "Đang bật",
    "ad_name": "01 - TEASER x TVC - Dark Post",
    "ad_set": "2544 - HCMC - ITR. Travel - Profile Visits - Plc. F&R",
    "result_type": "Lượt truy cập trang/hồ sơ",
-   "spend_vnd": "879137",
-   "impressions": "25593",
-   "reach": "13944",
-   "link_clicks": "492",
+   "spend_vnd": "888838",
+   "impressions": "25865",
+   "reach": "14025",
+   "link_clicks": "498",
    "messages": "0",
-   "results": "663"
+   "results": "670"
   }
  ],
  "daily_campaign": [
@@ -416,12 +416,12 @@
    "date": "2026-12-24",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
-   "spend_vnd": "10216",
-   "impressions": "270",
-   "reach": "258",
-   "link_clicks": "5",
+   "spend_vnd": "19917",
+   "impressions": "542",
+   "reach": "490",
+   "link_clicks": "11",
    "messages": "0",
-   "page_visits": "6",
+   "page_visits": "13",
    "follows": "1"
   },
   {
@@ -620,8 +620,8 @@
    "date": "2026-12-23",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
-   "spend_vnd": "60726",
-   "impressions": "1735",
+   "spend_vnd": "60738",
+   "impressions": "1736",
    "reach": "1497",
    "link_clicks": "21",
    "messages": "4",
@@ -632,11 +632,11 @@
    "date": "2026-12-24",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
-   "spend_vnd": "17254",
-   "impressions": "287",
-   "reach": "264",
-   "link_clicks": "1",
-   "messages": "0",
+   "spend_vnd": "41739",
+   "impressions": "854",
+   "reach": "737",
+   "link_clicks": "11",
+   "messages": "1",
    "page_visits": "0",
    "follows": "0"
   },
@@ -752,11 +752,11 @@
    "date": "2026-12-24",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
-   "spend_vnd": "15502",
-   "impressions": "189",
-   "reach": "177",
-   "link_clicks": "1",
-   "messages": "0",
+   "spend_vnd": "37562",
+   "impressions": "480",
+   "reach": "441",
+   "link_clicks": "4",
+   "messages": "1",
    "page_visits": "0",
    "follows": "0"
   }
