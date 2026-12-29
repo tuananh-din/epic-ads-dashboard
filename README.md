@@ -1,6 +1,6 @@
 # EPIC Ads Dashboard
 
-Dashboard Meta Ads (chi tiêu → tin nhắn) cho dự án **EPIC**, 30 ngày gần nhất (31/10 – 29/11/2026).
+Dashboard Meta Ads (chi tiêu → tin nhắn) cho dự án **EPIC**. Mặc định xem 30 ngày gần nhất; chọn khoảng ngày khác (hôm nay, 7 ngày, tháng trước, hoặc từ ngày – đến ngày) ngay đầu trang. Dữ liệu lưu tối đa 365 ngày (`META_DAYS`).
 
 Xem trực tiếp: GitHub Pages của repo này.
 

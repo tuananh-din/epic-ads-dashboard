@@ -39,12 +39,11 @@ window.dash = (() => {
     fetch('data.json?t=' + Date.now(), {cache: 'no-store'}).then((r) => r.ok ? r.json() : null).then((j) => {
       if (j && j.account) { window.__DATA = {daily_campaign: j.daily_campaign, campaigns: j.campaigns, account: j.account}; for (const k in cache) delete cache[k]; window.__META = j; }
       const u = document.getElementById('updated'); if (u && window.__META && window.__META.updated_at) u.textContent = new Date(window.__META.updated_at).toLocaleString('vi-VN', {timeZone: 'Asia/Ho_Chi_Minh'});
-      const p = document.getElementById('period'); if (p && window.__META && window.__META.period) p.textContent = window.__META.period;
       run();
     }).catch(() => run());
     if (document.fonts) document.fonts.ready.then(run);
   });
-  return {colors, data, calc: (id, o) => { calcs[id] = o; }, draw: (n, fn) => draws.push([n, fn]), onData() {}, params: () => ({})};
+  return {colors, data, calc: (id, o) => { calcs[id] = o; }, draw: (n, fn) => draws.push([n, fn]), refresh() { for (const k in cache) delete cache[k]; run(); }, onData() {}, params: () => ({})};
 })();
 </script>
 </head>
@@ -94,6 +93,16 @@ window.dash = (() => {
 .ad-flag p{margin:.2rem 0 0}
 .ad-quality ul{margin:.4rem 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.3rem}
 .ad-quality summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.ad-range{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cds-gap-sm) var(--cds-gap-md);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
+.ad-presets,.ad-dates{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.ad-dates label{display:inline-flex;align-items:center;gap:.35rem;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ad-btn,.ad-dates input{font:inherit;font-size:13px;color:var(--color-fg);background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:7px;padding:.35rem .65rem;min-height:34px;box-sizing:border-box}
+.ad-btn{cursor:pointer}
+.ad-btn:hover:not(:disabled){border-color:var(--c1)}
+.ad-btn:disabled{opacity:.45;cursor:not-allowed}
+.ad-btn[aria-pressed="true"],.ad-btn.primary{background:var(--color-fg);border-color:var(--color-fg);color:var(--color-panel)}
+.ad-btn:focus-visible,.ad-dates input:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.ad-range-note{flex-basis:100%;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .ad-err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
 </style>
 
@@ -110,10 +119,20 @@ window.dash = (() => {
   <header class="ad-head" id="header">
     <div>
       <h1>EPIC Ads Dashboard</h1>
-      <p class="ad-sub">Meta Ads · Dự án EPIC · 30 ngày gần nhất (<span id="period">—</span>)</p>
+      <p class="ad-sub">Meta Ads · Dự án EPIC · <span data-draw="period">—</span></p>
     </div>
     <span class="ad-badge"><i></i>Cập nhật: <span id="updated">—</span></span>
   </header>
+
+  <form class="ad-range" id="range-form" aria-label="Chọn khoảng ngày">
+    <div class="ad-presets" data-draw="range-presets"></div>
+    <div class="ad-dates">
+      <label>Từ <input type="date" id="range-from" required></label>
+      <label>Đến <input type="date" id="range-to" required></label>
+      <button type="submit" class="ad-btn primary">Xem số</button>
+    </div>
+    <div class="ad-range-note" data-draw="range-note"></div>
+  </form>
 
   <p class="ad-takeaway" id="takeaway">Tổng chi <b data-draw="t-spend">—</b>. Nhóm Sale chi <b data-draw="t-sale">—</b>, thu <b data-draw="t-msg">—</b> tin nhắn, giá <b data-draw="t-cpmsg">—</b>/tin nhắn. Nhóm Branding chi <b data-draw="t-brand">—</b>, mang về <b data-draw="t-visit">—</b> lượt truy cập trang và <b data-draw="t-follow">—</b> follow mới.</p>
 
@@ -176,6 +195,7 @@ window.dash = (() => {
 
   <section class="ad-card" id="campaign-table-card">
     <h2>Chiến dịch</h2>
+    <p class="hint">Chiến dịch có chi tiêu trong khoảng ngày đang chọn</p>
     <div class="ad-table-wrap">
       <table class="ad-table">
         <thead><tr><th>Chiến dịch</th><th>Nhóm</th><th>Chi tiêu</th><th>Hiển thị</th><th>CPM</th><th>CTR link</th><th>Kết quả chính</th><th>Chi phí/kết quả</th><th>Follow</th></tr></thead>
@@ -228,7 +248,65 @@ const AD = (() => {
 /* Which group a campaign belongs to: data says so; else messages => Sale */
 const groupOf = (r) => r.group || (AD.n(r.messages) > 0 || /sale/i.test(r.campaign) ? 'Sale' : 'Branding');
 
-dash.calc('kpi', {inputs: ['campaigns'], fn: (camps) => {
+/* Date range: every number, chart and table below is computed from the daily rows inside it */
+const PRESETS = [
+  ['today', 'Hôm nay', (e) => [e, e]],
+  ['yesterday', 'Hôm qua', (e) => [d3.utcDay.offset(e, -1), d3.utcDay.offset(e, -1)]],
+  ['7d', '7 ngày', (e) => [d3.utcDay.offset(e, -6), e]],
+  ['14d', '14 ngày', (e) => [d3.utcDay.offset(e, -13), e]],
+  ['30d', '30 ngày', (e) => [d3.utcDay.offset(e, -29), e]],
+  ['month', 'Tháng này', (e) => [d3.utcMonth.floor(e), e]],
+  ['last-month', 'Tháng trước', (e) => { const m = d3.utcMonth.floor(e); return [d3.utcMonth.offset(m, -1), d3.utcDay.offset(m, -1)]; }],
+  ['all', 'Tất cả', (e, first) => [first, e]],
+];
+const iso = d3.utcFormat('%Y-%m-%d'), dmy = (s) => d3.utcFormat('%d/%m/%Y')(AD.parse(s));
+let pick = {preset: '30d'};
+
+/* Days available: first day with spend → last synced day (which may have no spend yet) */
+dash.calc('bounds', {inputs: ['daily_campaign'], fn: (rows) => {
+  if (!rows.length) return null;
+  const synced = ((window.__META && window.__META.period) || '').split(' → ')[1];
+  return {first: d3.min(rows, (r) => r.date), last: d3.max([d3.max(rows, (r) => r.date), synced])};
+}});
+/* Clip to available days; null when the preset has no overlap with them */
+const presetRange = (id, b) => {
+  const [f, t] = PRESETS.find((p) => p[0] === id)[2](AD.parse(b.last), AD.parse(b.first)).map(iso);
+  return t < b.first ? null : {from: f < b.first ? b.first : f, to: t};
+};
+dash.calc('range', {inputs: ['bounds'], fn: (b) => !b || !b.first ? null : pick.preset ? presetRange(pick.preset, b) : pick});
+dash.calc('daily_in_range', {inputs: ['daily_campaign', 'range'], fn: (rows, r) => r ? rows.filter((d) => d.date >= r.from && d.date <= r.to) : []});
+dash.calc('camps_in_range', {inputs: ['daily_in_range', 'campaigns'], fn: (rows, camps) => {
+  const key = (r) => r.campaign_id || r.campaign, info = new Map(camps.map((c) => [key(c), c]));
+  return d3.rollups(rows, (v) => {
+    const sum = (f) => d3.sum(v, (r) => AD.n(r[f])), c = info.get(key(v[0])) || {};
+    return {campaign: c.campaign || v[0].campaign, group: groupOf(v[0]), status: c.status || 'Đã tắt', spend_vnd: sum('spend_vnd'), impressions: sum('impressions'),
+      link_clicks: sum('link_clicks'), messages: sum('messages'), visits: sum('page_visits'), follows: sum('follows')};
+  }, key).map(([, o]) => o);
+}});
+
+const getRange = () => dash.data('range').data, getBounds = () => dash.data('bounds').data;
+dash.draw('period', (el) => { const r = getRange(); el.textContent = !r ? '—' : r.from === r.to ? dmy(r.from) : dmy(r.from) + ' – ' + dmy(r.to); });
+dash.draw('range-note', (el) => {
+  const b = getBounds(), r = getRange(); if (!r) { el.textContent = 'Chưa có dữ liệu.'; return; }
+  const days = d3.utcDay.count(AD.parse(r.from), AD.parse(r.to)) + 1;
+  el.textContent = 'Đang xem ' + days + ' ngày. Có số từ ' + dmy(b.first) + ' đến ' + dmy(b.last) + '.' + (dash.data('daily_in_range').data.length ? '' : ' Khoảng này không có chi tiêu.');
+});
+dash.draw('range-presets', (el) => {
+  const b = getBounds(), r = getRange();
+  if (!el.children.length) for (const [id, label] of PRESETS) {
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ad-btn'; btn.dataset.preset = id; btn.textContent = label;
+    btn.addEventListener('click', () => { pick = {preset: id}; dash.refresh(); }); el.appendChild(btn);
+  }
+  for (const btn of el.children) { btn.disabled = !r || !presetRange(btn.dataset.preset, b); btn.setAttribute('aria-pressed', String(pick.preset === btn.dataset.preset)); }
+  if (r) for (const k of ['from', 'to']) { const i = document.getElementById('range-' + k); i.min = b.first; i.max = b.last; if (i.dataset.shown !== r[k]) i.value = i.dataset.shown = r[k]; }
+});
+document.getElementById('range-form').addEventListener('submit', (ev) => {
+  ev.preventDefault(); if (!getRange()) return;
+  const v = ['from', 'to'].map((k) => { const i = document.getElementById('range-' + k); delete i.dataset.shown; return i.value; }).sort();
+  pick = {from: v[0], to: v[1]}; dash.refresh();
+});
+
+dash.calc('kpi', {inputs: ['camps_in_range'], fn: (camps) => {
   const S = camps.filter((c) => groupOf(c) === 'Sale'), B = camps.filter((c) => groupOf(c) === 'Branding');
   const sum = (a, f) => d3.sum(a, (r) => AD.n(r[f]));
   const sale_spend = sum(S, 'spend_vnd'), brand_spend = sum(B, 'spend_vnd');
@@ -239,21 +317,23 @@ dash.calc('kpi', {inputs: ['campaigns'], fn: (camps) => {
     sale_ctr: s_imp ? s_clk / s_imp : null, sale_cpm: AD.div(sale_spend * 1000, s_imp)}];
 }});
 
-dash.calc('daily', {inputs: ['daily_campaign'], fn: (rows) => d3.rollups(rows, (v) => {
+dash.calc('daily', {inputs: ['daily_in_range'], fn: (rows) => d3.rollups(rows, (v) => {
   const S = v.filter((r) => groupOf(r) === 'Sale'), B = v.filter((r) => groupOf(r) === 'Branding');
   const sale_spend = d3.sum(S, (r) => AD.n(r.spend_vnd)), brand_spend = d3.sum(B, (r) => AD.n(r.spend_vnd));
   const messages = d3.sum(S, (r) => AD.n(r.messages)), visits = d3.sum(B, (r) => AD.n(r.page_visits)), follows = d3.sum(B, (r) => AD.n(r.follows));
   return {sale_spend, brand_spend, messages, visits, follows, cost_per_message: AD.div(sale_spend, messages), cost_per_visit: AD.div(brand_spend, visits)};
 }, (r) => r.date).map(([date, o]) => ({date, ...o})).sort((a, b) => d3.ascending(a.date, b.date))});
 
-dash.calc('weekly', {inputs: ['daily'], fn: (daily) => d3.rollups(daily, (v) => {
+dash.calc('weekly', {inputs: ['daily', 'range'], fn: (daily, range) => d3.rollups(daily, (v) => {
   const o = {}; for (const k of ['sale_spend', 'brand_spend', 'messages', 'visits', 'follows']) o[k] = d3.sum(v, (r) => r[k]);
   o.cost_per_message = AD.div(o.sale_spend, o.messages); o.cost_per_visit = AD.div(o.brand_spend, o.visits); return o;
 }, (r) => +d3.utcSunday.floor(AD.parse(r.date))).sort((a, b) => a[0] - b[0]).map(([t, o]) => {
-  const s = new Date(t); return {week: AD.dm(s) + '–' + AD.dm(d3.utcDay.offset(s, 6)), ...o};
+  /* first/last week show only the days inside the range */
+  const s = d3.max([new Date(t), AD.parse(range.from)]), e = d3.min([d3.utcDay.offset(new Date(t), 6), AD.parse(range.to)]);
+  return {week: +s === +e ? AD.dm(s) : AD.dm(s) + '–' + AD.dm(e), ...o};
 })});
 
-dash.calc('camp_kpi', {inputs: ['campaigns'], fn: (camps) => camps.map((c) => {
+dash.calc('camp_kpi', {inputs: ['camps_in_range'], fn: (camps) => camps.map((c) => {
   const g = groupOf(c), spend = AD.n(c.spend_vnd), imp = AD.n(c.impressions), clk = AD.n(c.link_clicks);
   const main = g === 'Sale' ? AD.n(c.messages) : AD.n(c.visits ?? c.results);
   return {campaign: c.campaign, status: c.status, group: g, spend, impressions: imp, cpm: AD.div(spend * 1000, imp), ctr: imp ? clk / imp : null,
@@ -294,7 +374,7 @@ function costLine(el, {rows, field, color, avg, label, tipLines}) {
   if (!rows.length) { el.textContent = 'Chưa có dữ liệu.'; return; }
   const W = el.clientWidth || 300, H = 250, m = {t: 18, r: 14, b: 26, l: 52};
   const x = d3.scalePoint().domain(rows.map((d) => d.date)).range([m.l, W - m.r]).padding(0.4);
-  const y = d3.scaleLinear().domain([0, d3.max(rows, (d) => d[field])]).nice().range([H - m.b, m.t]);
+  const y = d3.scaleLinear().domain([0, Math.max(avg || 0, d3.max(rows, (d) => d[field]))]).nice().range([H - m.b, m.t]);
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', label);
   svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(AD.short)).call((g) => g.select('.domain').remove());
   const step = Math.ceil(rows.length / Math.max(1, Math.floor((W - m.l - m.r) / 44)));

@@ -4,7 +4,7 @@ Env (GitHub Actions secrets):
   META_ACCESS_TOKEN  - token with ads_read on the ad account
   META_AD_ACCOUNT_ID - e.g. 1441127280568083 (without act_)
 Optional:
-  META_DAYS (default 30), META_API_VERSION (default v21.0)
+  META_DAYS (default 365, history available to the date picker), META_API_VERSION (default v21.0)
 """
 import json
 import os
@@ -16,7 +16,7 @@ from datetime import date, datetime, timedelta, timezone
 TOKEN = os.environ["META_ACCESS_TOKEN"]
 ACT = "act_" + os.environ["META_AD_ACCOUNT_ID"].replace("act_", "")
 VER = os.environ.get("META_API_VERSION", "v21.0")
-DAYS = int(os.environ.get("META_DAYS", "30"))
+DAYS = int(os.environ.get("META_DAYS", "365"))
 # Only campaigns whose name contains this text (case-insensitive) are included
 CAMPAIGN_FILTER = os.environ.get("CAMPAIGN_FILTER", "Epic")
 BASE = f"https://graph.facebook.com/{VER}"
@@ -130,7 +130,7 @@ ads = get(f"{ACT}/ads", {"fields": "name,campaign_id,adset{name}", "limit": 500}
 camps = [c for c in camps if CAMPAIGN_FILTER.lower() in c["name"].lower()]
 
 daily_rows = [{
-    "date": r["date_start"], "campaign": r["campaign_name"], "group": GROUP(r["campaign_id"]),
+    "date": r["date_start"], "campaign_id": r["campaign_id"], "campaign": r["campaign_name"], "group": GROUP(r["campaign_id"]),
     "spend_vnd": str(round(float(r.get("spend", 0)))), "impressions": r.get("impressions", "0"),
     "reach": r.get("reach", "0"), "link_clicks": r.get("inline_link_clicks", "0"),
     "messages": str(act_val(r, MSG)),
@@ -153,7 +153,7 @@ for c in camps:
     fl = 0 if g == "Sale" else follows(t)
     ad = ad_by_camp.get(c["id"], {})
     camp_rows.append({
-        "campaign": c["name"], "group": g, "visits": str(pv), "follows": str(fl),
+        "campaign_id": c["id"], "campaign": c["name"], "group": g, "visits": str(pv), "follows": str(fl),
         "status": "Đang bật" if c.get("effective_status") == "ACTIVE" else "Đã tắt",
         "ad_name": ad.get("name", ""), "ad_set": ad.get("adset", {}).get("name", ""),
         "result_type": "Cuộc trò chuyện tin nhắn" if msgs else ("Lượt truy cập trang/hồ sơ" if pv else RESULT_LABEL.get(c.get("objective"), "")),
