@@ -1,20 +1,21 @@
 {
- "updated_at": "2026-12-29T08:13:18Z",
- "period": "2026-11-30 → 2026-12-29",
+ "updated_at": "2026-12-29T09:45:45Z",
+ "period": "2025-12-30 → 2026-12-29",
  "account": [
   {
    "account": "EPIC",
-   "period": "2026-11-30 → 2026-12-29",
-   "spend_vnd": "3088305",
-   "impressions": "69780",
-   "reach": "29389",
-   "frequency": "2.374358",
-   "link_clicks": "1136",
-   "messages": "80"
+   "period": "2025-12-30 → 2026-12-29",
+   "spend_vnd": "4512966",
+   "impressions": "95782",
+   "reach": "40434",
+   "frequency": "2.368848",
+   "link_clicks": "1612",
+   "messages": "108"
   }
  ],
  "campaigns": [
   {
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "visits": "0",
@@ -23,14 +24,15 @@
    "ad_name": "01 - TEASER x Saigon Teasing - 122166887348728637",
    "ad_set": "2544 - HCMC - ITR. Travel - Messages - Plc. F&R",
    "result_type": "Cuộc trò chuyện tin nhắn",
-   "spend_vnd": "1116088",
-   "impressions": "15921",
-   "reach": "6573",
-   "link_clicks": "125",
+   "spend_vnd": "1120645",
+   "impressions": "16019",
+   "reach": "6591",
+   "link_clicks": "126",
    "messages": "26",
    "results": "26"
   },
   {
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "visits": "0",
@@ -39,33 +41,178 @@
    "ad_name": "01 - TEASER x Saigon Teasing - 122166887348728637",
    "ad_set": "2544 - HCMC - ITR. Travel - Messages - Plc. F&R",
    "result_type": "Cuộc trò chuyện tin nhắn",
-   "spend_vnd": "1089994",
-   "impressions": "25498",
-   "reach": "10396",
-   "link_clicks": "515",
-   "messages": "54",
-   "results": "54"
+   "spend_vnd": "2195222",
+   "impressions": "45424",
+   "reach": "20963",
+   "link_clicks": "798",
+   "messages": "82",
+   "results": "82"
   },
   {
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
-   "visits": "679",
-   "follows": "18",
+   "visits": "925",
+   "follows": "24",
    "status": "Đang bật",
    "ad_name": "01 - TEASER x TVC - Dark Post",
    "ad_set": "2544 - HCMC - ITR. Travel - Profile Visits - Plc. F&R",
    "result_type": "Lượt truy cập trang/hồ sơ",
-   "spend_vnd": "882223",
-   "impressions": "28361",
-   "reach": "15305",
-   "link_clicks": "496",
+   "spend_vnd": "1197099",
+   "impressions": "34339",
+   "reach": "17102",
+   "link_clicks": "688",
    "messages": "0",
-   "results": "679"
+   "results": "925"
   }
  ],
  "daily_campaign": [
   {
+   "date": "2026-11-19",
+   "campaign_id": "120248830581450656",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "spend_vnd": "4530",
+   "impressions": "91",
+   "reach": "85",
+   "link_clicks": "3",
+   "messages": "0",
+   "page_visits": "3",
+   "follows": "1"
+  },
+  {
+   "date": "2026-11-20",
+   "campaign_id": "120248830581450656",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "spend_vnd": "35905",
+   "impressions": "881",
+   "reach": "746",
+   "link_clicks": "16",
+   "messages": "0",
+   "page_visits": "26",
+   "follows": "2"
+  },
+  {
+   "date": "2026-11-21",
+   "campaign_id": "120248830581450656",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "spend_vnd": "25820",
+   "impressions": "565",
+   "reach": "502",
+   "link_clicks": "10",
+   "messages": "0",
+   "page_visits": "11",
+   "follows": "1"
+  },
+  {
+   "date": "2026-11-22",
+   "campaign_id": "120248830581450656",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "spend_vnd": "34056",
+   "impressions": "594",
+   "reach": "506",
+   "link_clicks": "33",
+   "messages": "0",
+   "page_visits": "40",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-23",
+   "campaign_id": "120248830581450656",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "spend_vnd": "30511",
+   "impressions": "503",
+   "reach": "440",
+   "link_clicks": "22",
+   "messages": "0",
+   "page_visits": "26",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-24",
+   "campaign_id": "120248830581450656",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "spend_vnd": "33365",
+   "impressions": "437",
+   "reach": "372",
+   "link_clicks": "19",
+   "messages": "0",
+   "page_visits": "24",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-25",
+   "campaign_id": "120248830581450656",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "spend_vnd": "26757",
+   "impressions": "370",
+   "reach": "331",
+   "link_clicks": "21",
+   "messages": "0",
+   "page_visits": "24",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-26",
+   "campaign_id": "120248830581450656",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "spend_vnd": "23991",
+   "impressions": "419",
+   "reach": "374",
+   "link_clicks": "14",
+   "messages": "0",
+   "page_visits": "17",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-27",
+   "campaign_id": "120248830581450656",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "spend_vnd": "30595",
+   "impressions": "650",
+   "reach": "603",
+   "link_clicks": "12",
+   "messages": "0",
+   "page_visits": "15",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-28",
+   "campaign_id": "120248830581450656",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "spend_vnd": "30366",
+   "impressions": "652",
+   "reach": "613",
+   "link_clicks": "14",
+   "messages": "0",
+   "page_visits": "19",
+   "follows": "1"
+  },
+  {
+   "date": "2026-11-29",
+   "campaign_id": "120248830581450656",
+   "campaign": "Epic Journal - Branding - Page Likes",
+   "group": "Branding",
+   "spend_vnd": "36543",
+   "impressions": "730",
+   "reach": "653",
+   "link_clicks": "28",
+   "messages": "0",
+   "page_visits": "41",
+   "follows": "1"
+  },
+  {
    "date": "2026-11-30",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "34884",
@@ -78,6 +225,7 @@
   },
   {
    "date": "2026-12-01",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "30312",
@@ -90,6 +238,7 @@
   },
   {
    "date": "2026-12-02",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "24402",
@@ -102,6 +251,7 @@
   },
   {
    "date": "2026-12-03",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "30626",
@@ -114,6 +264,7 @@
   },
   {
    "date": "2026-12-04",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "29122",
@@ -126,6 +277,7 @@
   },
   {
    "date": "2026-12-05",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "23683",
@@ -138,6 +290,7 @@
   },
   {
    "date": "2026-12-06",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "35803",
@@ -150,6 +303,7 @@
   },
   {
    "date": "2026-12-07",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "27626",
@@ -162,6 +316,7 @@
   },
   {
    "date": "2026-12-08",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "31975",
@@ -174,6 +329,7 @@
   },
   {
    "date": "2026-12-09",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "27565",
@@ -186,6 +342,7 @@
   },
   {
    "date": "2026-12-10",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "29734",
@@ -198,6 +355,7 @@
   },
   {
    "date": "2026-12-11",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "29179",
@@ -210,6 +368,7 @@
   },
   {
    "date": "2026-12-12",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "28022",
@@ -222,6 +381,7 @@
   },
   {
    "date": "2026-12-13",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "36100",
@@ -234,6 +394,7 @@
   },
   {
    "date": "2026-12-14",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "23240",
@@ -246,6 +407,7 @@
   },
   {
    "date": "2026-12-15",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "30615",
@@ -258,6 +420,7 @@
   },
   {
    "date": "2026-12-16",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "35938",
@@ -270,6 +433,7 @@
   },
   {
    "date": "2026-12-17",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "29011",
@@ -282,6 +446,7 @@
   },
   {
    "date": "2026-12-18",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "27525",
@@ -294,6 +459,7 @@
   },
   {
    "date": "2026-12-19",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "27439",
@@ -306,6 +472,7 @@
   },
   {
    "date": "2026-12-20",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "35344",
@@ -318,6 +485,7 @@
   },
   {
    "date": "2026-12-21",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "34673",
@@ -330,6 +498,7 @@
   },
   {
    "date": "2026-12-22",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "28026",
@@ -342,6 +511,7 @@
   },
   {
    "date": "2026-12-23",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "29825",
@@ -354,6 +524,7 @@
   },
   {
    "date": "2026-12-24",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "30299",
@@ -366,6 +537,7 @@
   },
   {
    "date": "2026-12-25",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "27729",
@@ -378,6 +550,7 @@
   },
   {
    "date": "2026-12-26",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "23909",
@@ -390,6 +563,7 @@
   },
   {
    "date": "2026-12-27",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "35510",
@@ -402,6 +576,7 @@
   },
   {
    "date": "2026-12-28",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
    "spend_vnd": "28861",
@@ -414,18 +589,124 @@
   },
   {
    "date": "2026-12-29",
+   "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
-   "spend_vnd": "15246",
-   "impressions": "485",
-   "reach": "438",
+   "spend_vnd": "17683",
+   "impressions": "571",
+   "reach": "516",
    "link_clicks": "8",
    "messages": "0",
    "page_visits": "12",
    "follows": "0"
   },
   {
+   "date": "2026-11-20",
+   "campaign_id": "120248840941310656",
+   "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
+   "spend_vnd": "731690",
+   "impressions": "14898",
+   "reach": "10844",
+   "link_clicks": "188",
+   "messages": "16",
+   "page_visits": "0",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-21",
+   "campaign_id": "120248840941310656",
+   "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
+   "spend_vnd": "58257",
+   "impressions": "531",
+   "reach": "425",
+   "link_clicks": "14",
+   "messages": "4",
+   "page_visits": "0",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-22",
+   "campaign_id": "120248840941310656",
+   "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
+   "spend_vnd": "71362",
+   "impressions": "1043",
+   "reach": "789",
+   "link_clicks": "28",
+   "messages": "2",
+   "page_visits": "0",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-23",
+   "campaign_id": "120248840941310656",
+   "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
+   "spend_vnd": "61387",
+   "impressions": "1047",
+   "reach": "864",
+   "link_clicks": "16",
+   "messages": "2",
+   "page_visits": "0",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-24",
+   "campaign_id": "120248840941310656",
+   "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
+   "spend_vnd": "70814",
+   "impressions": "966",
+   "reach": "809",
+   "link_clicks": "14",
+   "messages": "1",
+   "page_visits": "0",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-25",
+   "campaign_id": "120248840941310656",
+   "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
+   "spend_vnd": "50364",
+   "impressions": "739",
+   "reach": "640",
+   "link_clicks": "15",
+   "messages": "0",
+   "page_visits": "0",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-26",
+   "campaign_id": "120248840941310656",
+   "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
+   "spend_vnd": "44766",
+   "impressions": "388",
+   "reach": "330",
+   "link_clicks": "5",
+   "messages": "2",
+   "page_visits": "0",
+   "follows": "0"
+  },
+  {
+   "date": "2026-11-27",
+   "campaign_id": "120248840941310656",
+   "campaign": "Epic Journal - Branding - Sales",
+   "group": "Sale",
+   "spend_vnd": "11613",
+   "impressions": "134",
+   "reach": "122",
+   "link_clicks": "1",
+   "messages": "0",
+   "page_visits": "0",
+   "follows": "0"
+  },
+  {
    "date": "2026-12-10",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "73643",
@@ -438,6 +719,7 @@
   },
   {
    "date": "2026-12-11",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "87371",
@@ -450,6 +732,7 @@
   },
   {
    "date": "2026-12-12",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "84398",
@@ -462,6 +745,7 @@
   },
   {
    "date": "2026-12-13",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "60648",
@@ -474,6 +758,7 @@
   },
   {
    "date": "2026-12-14",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "82384",
@@ -486,6 +771,7 @@
   },
   {
    "date": "2026-12-15",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "49521",
@@ -498,6 +784,7 @@
   },
   {
    "date": "2026-12-16",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "36726",
@@ -510,6 +797,7 @@
   },
   {
    "date": "2026-12-17",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "48110",
@@ -522,6 +810,7 @@
   },
   {
    "date": "2026-12-18",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "41309",
@@ -534,6 +823,7 @@
   },
   {
    "date": "2026-12-19",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "31066",
@@ -546,6 +836,7 @@
   },
   {
    "date": "2026-12-20",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "58187",
@@ -558,6 +849,7 @@
   },
   {
    "date": "2026-12-21",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "46273",
@@ -570,6 +862,7 @@
   },
   {
    "date": "2026-12-22",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "41502",
@@ -582,6 +875,7 @@
   },
   {
    "date": "2026-12-23",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "60738",
@@ -594,6 +888,7 @@
   },
   {
    "date": "2026-12-24",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "56886",
@@ -606,6 +901,7 @@
   },
   {
    "date": "2026-12-25",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "37913",
@@ -618,6 +914,7 @@
   },
   {
    "date": "2026-12-26",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "48329",
@@ -630,6 +927,7 @@
   },
   {
    "date": "2026-12-27",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "54844",
@@ -642,6 +940,7 @@
   },
   {
    "date": "2026-12-28",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
    "spend_vnd": "54387",
@@ -654,18 +953,20 @@
   },
   {
    "date": "2026-12-29",
+   "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
-   "spend_vnd": "35759",
-   "impressions": "1360",
-   "reach": "1202",
-   "link_clicks": "26",
-   "messages": "4",
+   "spend_vnd": "40734",
+   "impressions": "1540",
+   "reach": "1331",
+   "link_clicks": "28",
+   "messages": "5",
    "page_visits": "0",
    "follows": "0"
   },
   {
    "date": "2026-12-15",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "3499",
@@ -678,6 +979,7 @@
   },
   {
    "date": "2026-12-16",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "104135",
@@ -690,6 +992,7 @@
   },
   {
    "date": "2026-12-17",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "108216",
@@ -702,6 +1005,7 @@
   },
   {
    "date": "2026-12-18",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "121099",
@@ -714,6 +1018,7 @@
   },
   {
    "date": "2026-12-19",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "89839",
@@ -726,6 +1031,7 @@
   },
   {
    "date": "2026-12-20",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "111742",
@@ -738,6 +1044,7 @@
   },
   {
    "date": "2026-12-21",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "97909",
@@ -750,6 +1057,7 @@
   },
   {
    "date": "2026-12-22",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "92057",
@@ -762,6 +1070,7 @@
   },
   {
    "date": "2026-12-23",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "101170",
@@ -774,6 +1083,7 @@
   },
   {
    "date": "2026-12-24",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "46669",
@@ -786,6 +1096,7 @@
   },
   {
    "date": "2026-12-25",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "33750",
@@ -798,6 +1109,7 @@
   },
   {
    "date": "2026-12-26",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "48157",
@@ -810,6 +1122,7 @@
   },
   {
    "date": "2026-12-27",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "58648",
@@ -822,6 +1135,7 @@
   },
   {
    "date": "2026-12-28",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
    "spend_vnd": "61619",
@@ -834,12 +1148,13 @@
   },
   {
    "date": "2026-12-29",
+   "campaign_id": "120249241796140656",
    "campaign": "Epic Journal - Open Sales - Sales",
    "group": "Sale",
-   "spend_vnd": "37579",
-   "impressions": "567",
-   "reach": "508",
-   "link_clicks": "3",
+   "spend_vnd": "42136",
+   "impressions": "665",
+   "reach": "583",
+   "link_clicks": "4",
    "messages": "2",
    "page_visits": "0",
    "follows": "0"
