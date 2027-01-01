@@ -1,16 +1,16 @@
 {
- "updated_at": "2027-01-01T08:06:54Z",
+ "updated_at": "2027-01-01T16:39:20Z",
  "period": "2026-01-02 → 2027-01-01",
  "account": [
   {
    "account": "EPIC",
    "period": "2026-01-02 → 2027-01-01",
-   "spend_vnd": "4836932",
-   "impressions": "104809",
-   "reach": "43753",
-   "frequency": "2.39547",
-   "link_clicks": "1736",
-   "messages": "115"
+   "spend_vnd": "4879649",
+   "impressions": "106680",
+   "reach": "44402",
+   "frequency": "2.402594",
+   "link_clicks": "1751",
+   "messages": "116"
   }
  ],
  "campaigns": [
@@ -41,29 +41,29 @@
    "ad_name": "01 - TEASER x Saigon Teasing - 122166887348728637",
    "ad_set": "2544 - HCMC - ITR. Travel - Messages - Plc. F&R IG",
    "result_type": "Cuộc trò chuyện tin nhắn",
-   "spend_vnd": "2351169",
-   "impressions": "49328",
-   "reach": "22316",
-   "link_clicks": "853",
-   "messages": "85",
-   "results": "85"
+   "spend_vnd": "2381526",
+   "impressions": "50264",
+   "reach": "22594",
+   "link_clicks": "855",
+   "messages": "86",
+   "results": "86"
   },
   {
    "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
-   "visits": "1025",
+   "visits": "1043",
    "follows": "27",
    "status": "Đang bật",
    "ad_name": "01 - TEASER x TVC - Dark Post",
    "ad_set": "2544 - HCMC - ITR. Travel - Profile Visits - Plc. F&R",
    "result_type": "Lượt truy cập trang/hồ sơ",
-   "spend_vnd": "1290198",
-   "impressions": "38389",
-   "reach": "18954",
-   "link_clicks": "743",
+   "spend_vnd": "1302558",
+   "impressions": "39324",
+   "reach": "19279",
+   "link_clicks": "756",
    "messages": "0",
-   "results": "1025"
+   "results": "1043"
   }
  ],
  "daily_campaign": [
@@ -631,12 +631,12 @@
    "campaign_id": "120248830581450656",
    "campaign": "Epic Journal - Branding - Page Likes",
    "group": "Branding",
-   "spend_vnd": "14187",
-   "impressions": "950",
-   "reach": "890",
-   "link_clicks": "11",
+   "spend_vnd": "26547",
+   "impressions": "1885",
+   "reach": "1718",
+   "link_clicks": "24",
    "messages": "0",
-   "page_visits": "17",
+   "page_visits": "35",
    "follows": "0"
   },
   {
@@ -1034,11 +1034,11 @@
    "campaign_id": "120248840941310656",
    "campaign": "Epic Journal - Branding - Sales",
    "group": "Sale",
-   "spend_vnd": "37060",
-   "impressions": "840",
-   "reach": "695",
-   "link_clicks": "1",
-   "messages": "0",
+   "spend_vnd": "67417",
+   "impressions": "1776",
+   "reach": "1264",
+   "link_clicks": "3",
+   "messages": "1",
    "page_visits": "0",
    "follows": "0"
   },
